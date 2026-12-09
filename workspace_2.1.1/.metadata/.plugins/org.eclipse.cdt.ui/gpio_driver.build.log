@@ -1,0 +1,10 @@
+13:40:44 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+
+13:40:44 Build Finished. 0 errors, 0 warnings. (took 85ms)
+

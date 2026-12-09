@@ -1,0 +1,238 @@
+/*
+ * stm32f446x.h
+ *
+ *  Created on: Oct 7, 2026
+ *      Author: Sidharth
+ */
+
+#ifndef INC_STM32F446X_H_
+#define INC_STM32F446X_H_
+
+#include <stdint.h>
+
+#define vo volatile
+
+/*
+ * MEMORY BUS
+ */
+#define FLASH_BASEADDRS  0x08000000U
+#define ROM_BASEADDRS    0x1FFF0000U
+#define SRAM1_BASEADDRS  0x20000000U
+#define SRAM2_BASEADDRS  0x2001C000U
+
+/*
+ * APBx / AHBx BUSES
+ */
+#define APB1PERI_BASEADDRS  0x40000000U
+#define APB2PERI_BASEADDRS  0x40010000U
+#define AHB1PERI_BASEADDRS  0x40020000U
+#define AHB2PERI_BASEADDRS  0x50000000U
+#define AHB3PERI_BASEADDRS  0x60000000U
+#define PERIPH_BASEADDRS    APB1PERI_BASEADDRS
+
+/*
+ * GPIO BASE ADDRESSES
+ */
+#define GPIOA_BASEADDRS  (AHB1PERI_BASEADDRS + 0x0000U)
+#define GPIOB_BASEADDRS  (AHB1PERI_BASEADDRS + 0x0400U)
+#define GPIOC_BASEADDRS  (AHB1PERI_BASEADDRS + 0x0800U)
+#define GPIOD_BASEADDRS  (AHB1PERI_BASEADDRS + 0x0C00U)
+#define GPIOE_BASEADDRS  (AHB1PERI_BASEADDRS + 0x1000U)
+#define GPIOF_BASEADDRS  (AHB1PERI_BASEADDRS + 0x1400U)
+#define GPIOG_BASEADDRS  (AHB1PERI_BASEADDRS + 0x1800U)
+#define GPIOH_BASEADDRS  (AHB1PERI_BASEADDRS + 0x1C00U)
+
+/*
+ * AHB1 PERIPHERALS
+ */
+#define CRC_BASEADDRS         (AHB1PERI_BASEADDRS + 0x3000U)
+#define RCC_BASEADDRS         (AHB1PERI_BASEADDRS + 0x3800U)
+#define FLASHINTER_BASEADDRS  (AHB1PERI_BASEADDRS + 0x3C00U)
+#define BKPSRAM_BASEADDRS     (AHB1PERI_BASEADDRS + 0x4000U)
+#define DMA1_BASEADDRS        (AHB1PERI_BASEADDRS + 0x6000U)
+#define DMA2_BASEADDRS        (AHB1PERI_BASEADDRS + 0x6400U)
+#define USB_OTG_HS_BASEADDRS  0x40040000U
+
+/*
+ * GENERIC MACROS
+ */
+#define ENABLE          1
+#define DISABLE         0
+#define SET             ENABLE
+#define RESET           DISABLE
+#define GPIO_PIN_SET    SET
+#define GPIO_PIN_RESET  RESET
+#define FLAG_SET        SET
+#define FLAG_RESET      RESET
+
+/*
+ * GPIO REGISTER DEFINITION
+ */
+typedef struct
+{
+	volatile uint32_t MODER;
+	volatile uint32_t OTYPER;
+	volatile uint32_t OSPEEDER;
+	volatile uint32_t PUPDR;
+	volatile uint32_t IDR;
+	volatile uint32_t ODR;
+	volatile uint32_t BSRR;
+	volatile uint32_t LCKR;
+	volatile uint32_t AFR[2];
+} GPIO_RegDef_t;
+
+#define GPIOA  ((GPIO_RegDef_t *)(GPIOA_BASEADDRS))
+#define GPIOB  ((GPIO_RegDef_t *)(GPIOB_BASEADDRS))
+#define GPIOC  ((GPIO_RegDef_t *)(GPIOC_BASEADDRS))
+#define GPIOD  ((GPIO_RegDef_t *)(GPIOD_BASEADDRS))
+#define GPIOE  ((GPIO_RegDef_t *)(GPIOE_BASEADDRS))
+#define GPIOF  ((GPIO_RegDef_t *)(GPIOF_BASEADDRS))
+#define GPIOG  ((GPIO_RegDef_t *)(GPIOG_BASEADDRS))
+#define GPIOH  ((GPIO_RegDef_t *)(GPIOH_BASEADDRS))
+
+/*
+ * APB1 PERIPHERALS
+ */
+#define TIMER2     (APB1PERI_BASEADDRS + 0x0000U)
+#define TIMER3     (APB1PERI_BASEADDRS + 0x0400U)
+#define TIMER4     (APB1PERI_BASEADDRS + 0x0800U)
+#define TIMER5     (APB1PERI_BASEADDRS + 0x0C00U)
+#define TIMER6     (APB1PERI_BASEADDRS + 0x1000U)
+#define TIMER7     (APB1PERI_BASEADDRS + 0x1400U)
+#define TIMER12    (APB1PERI_BASEADDRS + 0x1800U)
+#define TIMER13    (APB1PERI_BASEADDRS + 0x1C00U)
+#define TIMER14    (APB1PERI_BASEADDRS + 0x2000U)
+
+#define RTC_BKP    (APB1PERI_BASEADDRS + 0x2800U)
+#define WWDG       (APB1PERI_BASEADDRS + 0x2C00U)
+#define IWDG       (APB1PERI_BASEADDRS + 0x3000U)
+#define SPI_I2C_2  (APB1PERI_BASEADDRS + 0x3800U)
+#define SPI_I2C_3  (APB1PERI_BASEADDRS + 0x3C00U)
+#define SPDIF_RX   (APB1PERI_BASEADDRS + 0x4000U)
+
+#define USART2     (APB1PERI_BASEADDRS + 0x4400U)
+#define USART3     (APB1PERI_BASEADDRS + 0x4800U)
+#define USART4     (APB1PERI_BASEADDRS + 0x4C00U)
+#define USART5     (APB1PERI_BASEADDRS + 0x5000U)
+
+#define I2C1       (APB1PERI_BASEADDRS + 0x5400U)
+#define I2C2       (APB1PERI_BASEADDRS + 0x5800U)
+#define I2C3       (APB1PERI_BASEADDRS + 0x5C00U)
+
+#define CAN1       (APB1PERI_BASEADDRS + 0x6400U)
+#define CAN2       (APB1PERI_BASEADDRS + 0x6800U)
+#define HDMI_CEC   (APB1PERI_BASEADDRS + 0x6C00U)
+#define PWR        (APB1PERI_BASEADDRS + 0x7000U)
+#define DAC        (APB1PERI_BASEADDRS + 0x7400U)
+
+/*
+ * APB2 PERIPHERALS
+ */
+#define TIMER1     (APB2PERI_BASEADDRS + 0x0000U)
+#define TIMER8     (APB2PERI_BASEADDRS + 0x0400U)
+#define USART1     (APB2PERI_BASEADDRS + 0x1000U)
+#define USART6     (APB2PERI_BASEADDRS + 0x1400U)
+#define ADC_1_2_3  (APB2PERI_BASEADDRS + 0x2000U)
+#define SDMMC      (APB2PERI_BASEADDRS + 0x2C00U)
+#define SPI1       (APB2PERI_BASEADDRS + 0x3000U)
+#define SPI4       (APB2PERI_BASEADDRS + 0x3400U)
+#define SYSCFG     (APB2PERI_BASEADDRS + 0x3800U)
+#define EXTI       (APB2PERI_BASEADDRS + 0x3C00U)
+#define TIMER9     (APB2PERI_BASEADDRS + 0x4000U)
+#define TIMER10    (APB2PERI_BASEADDRS + 0x4400U)
+#define TIMER11    (APB2PERI_BASEADDRS + 0x4800U)
+#define SAI1       (APB2PERI_BASEADDRS + 0x5800U)
+#define SAI2       (APB2PERI_BASEADDRS + 0x5C00U)
+
+/*
+ * AHB2 PERIPHERALS
+ */
+#define USB_OTG_FS  (AHB2PERI_BASEADDRS + 0x0000U)
+#define DCMI        (AHB2PERI_BASEADDRS + 0x50000U)
+
+/*
+ * RCC REGISTER DEFINITION
+ */
+typedef struct
+{
+	volatile uint32_t CR;            /* 0x00 */
+	vo       uint32_t PLL_CFGR;      /* 0x04 */
+	volatile uint32_t CFGR;          /* 0x08 */
+	vo       uint32_t CIR;           /* 0x0C */
+	volatile uint32_t AHB1_RSTR;     /* 0x10 */
+	vo       uint32_t AHB2_RSTR;     /* 0x14 */
+	vo       uint32_t AHB3_RSTR;     /* 0x18 */
+	         uint32_t Reserved_1;    /* 0x1C */
+	volatile uint32_t APB1_RSRTR;    /* 0x20 */
+	vo       uint32_t APB2_RSTR;     /* 0x24 */
+	         uint32_t Reserved_2;    /* 0x28 */
+	         uint32_t Reserved_3;    /* 0x2C */
+	volatile uint32_t AHB1_ENR;      /* 0x30 */
+	vo       uint32_t AHB2_ENR;      /* 0x34 */
+	vo       uint32_t AHB3_ENR;      /* 0x38 */
+	vo       uint32_t Reserved_4;    /* 0x3C */
+	volatile uint32_t APB1_ENR;      /* 0x40 */
+	vo       uint32_t APB2_ENR;      /* 0x44 */
+	vo       uint32_t Reserved_5;    /* 0x48 */
+	vo       uint32_t Reserved_6;    /* 0x4C */
+	volatile uint32_t AHB1_LPENR;    /* 0x50 */
+	vo       uint32_t AHB2_LPENR;    /* 0x54  BUG FIX: fixed hex comment 0X544 -> 0x54 */
+	volatile uint32_t AHB3_LPENR;    /* 0x58 */
+	vo       uint32_t Reserved_7;    /* 0x5C */
+	volatile uint32_t APB1_LPENR;    /* 0x60 */
+	vo       uint32_t APB2_LPENR;    /* 0x64 */
+	vo       uint32_t Reserved_8;    /* 0x68 */
+	vo       uint32_t Reserved_9;    /* 0x6C */
+	volatile uint32_t CSR;           /* 0x74 */
+	vo       uint32_t Reserved_10;   /* 0x78 */
+	vo       uint32_t Reserved_11;   /* 0x7C */
+	vo       uint32_t SS_CGR;        /* 0x80 */
+	vo       uint32_t PLLI2_SCFGR;   /* 0x84 */
+	vo       uint32_t PLL_SAI_CFGR;  /* 0x88 */
+	vo       uint32_t DCK_CFGR;      /* 0x8C */
+	vo       uint32_t CK_GATENR;     /* 0x90 */
+	vo       uint32_t DCK_CFGR2;     /* 0x94 */
+} RCC_RegDef;
+
+#define RCC  ((RCC_RegDef *)(RCC_BASEADDRS))
+
+/*
+ * GPIO CLOCK ENABLE MACROS (Bits 0..7 in RCC->AHB1_ENR)
+ * BUG FIX: shifted 0..7 instead of 1..8
+ */
+#define GPIOA_PCLK_EN()  (RCC->AHB1_ENR |= (1U << 0))
+#define GPIOB_PCLK_EN()  (RCC->AHB1_ENR |= (1U << 1))
+#define GPIOC_PCLK_EN()  (RCC->AHB1_ENR |= (1U << 2))
+#define GPIOD_PCLK_EN()  (RCC->AHB1_ENR |= (1U << 3))
+#define GPIOE_PCLK_EN()  (RCC->AHB1_ENR |= (1U << 4))
+#define GPIOF_PCLK_EN()  (RCC->AHB1_ENR |= (1U << 5))
+#define GPIOG_PCLK_EN()  (RCC->AHB1_ENR |= (1U << 6))
+#define GPIOH_PCLK_EN()  (RCC->AHB1_ENR |= (1U << 7))
+
+/*
+ * GPIO CLOCK DISABLE MACROS
+ * BUG FIX: fixed register name AHB1ENR -> AHB1_ENR and bit shifts 0..7
+ */
+#define GPIOA_PCLK_DI()  (RCC->AHB1_ENR &= ~(1U << 0))
+#define GPIOB_PCLK_DI()  (RCC->AHB1_ENR &= ~(1U << 1))
+#define GPIOC_PCLK_DI()  (RCC->AHB1_ENR &= ~(1U << 2))
+#define GPIOD_PCLK_DI()  (RCC->AHB1_ENR &= ~(1U << 3))
+#define GPIOE_PCLK_DI()  (RCC->AHB1_ENR &= ~(1U << 4))
+#define GPIOF_PCLK_DI()  (RCC->AHB1_ENR &= ~(1U << 5))
+#define GPIOG_PCLK_DI()  (RCC->AHB1_ENR &= ~(1U << 6))
+#define GPIOH_PCLK_DI()  (RCC->AHB1_ENR &= ~(1U << 7))
+
+/*
+ * GPIO PERIPHERAL RESET MACROS (Assert reset bit, then clear reset bit)
+ * BUG FIX: fixed '<' to '<<', matched each port's bit (0..7), and added GPIOH_RESET()
+ */
+#define GPIOA_RESET()  do { (RCC-> |= (1U << 0)); (RCC->AHB1_RSTR &= ~(1U << 0)); } while (0)
+#define GPIOB_RESET()  do { (RCC->AHB1_RSTR |= (1U << 1)); (RCC->AHB1_RSTR &= ~(1U << 1)); } while (0)
+#define GPIOC_RESET()  do { (RCC->AHB1_RSTR |= (1U << 2)); (RCC->AHB1_RSTR &= ~(1U << 2)); } while (0)
+#define GPIOD_RESET()  do { (RCC->AHB1_RSTR |= (1U << 3)); (RCC->AHB1_RSTR &= ~(1U << 3)); } while (0)
+#define GPIOE_RESET()  do { (RCC->AHB1_RSTR |= (1U << 4)); (RCC->AHB1_RSTR &= ~(1U << 4)); } while (0)
+#define GPIOF_RESET()  do { (RCC->AHB1_RSTR |= (1U << 5)); (RCC->AHB1_RSTR &= ~(1U << 5)); } while (0)
+#define GPIOG_RESET()  do { (RCC->AHB1_RSTR |= (1U << 6)); (RCC->AHB1_RSTR &= ~(1U << 6)); } while (0)
+#define GPIOH_RESET()  do { (RCC->AHB1_RSTR |= (1U << 7)); (RCC->AHB1_RSTR &= ~(1U << 7)); } while (0)
+
+#endif /* INC_STM32F446X_H_ */

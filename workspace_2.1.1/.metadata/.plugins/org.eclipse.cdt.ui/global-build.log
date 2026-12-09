@@ -1,0 +1,2116 @@
+16:23:14 **** Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc -mcpu=cortex-m4 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Startup/startup_stm32f446retx.d" -MT"Startup/startup_stm32f446retx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Startup/startup_stm32f446retx.o" "../Startup/startup_stm32f446retx.s"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
+../Src/main.c:22:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+   22 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    712	      0	   1568	   2280	    8e8	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+14:46:23 **** Clean-only build of configuration Debug for project gpio_driver ****
+make -j12 clean 
+rm -rf ./Startup/startup_stm32f446retx.d ./Startup/startup_stm32f446retx.o
+rm -rf ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su
+rm -rf default.size.stdout gpio_driver.elf gpio_driver.list gpio_driver.map
+ 
+14:46:24 **** Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc -mcpu=cortex-m4 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Startup/startup_stm32f446retx.d" -MT"Startup/startup_stm32f446retx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Startup/startup_stm32f446retx.o" "../Startup/startup_stm32f446retx.s"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+../Drivers/src/stem32f407xx_gpio_driver.c:8:10: fatal error: stm32f407xx_gpio_driver.h: No such file or directory
+    8 | #include "stm32f407xx_gpio_driver.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+../Src/main.c:22:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+   22 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+15:03:29 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -Igpio_driver/Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -Igpio_driver/Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -Igpio_driver/Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -Igpio_driver/Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+../Drivers/src/stem32f407xx_gpio_driver.c:8:10: fatal error: stm32f407xx_gpio_driver.h: No such file or directory
+    8 | #include "stm32f407xx_gpio_driver.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+../Src/main.c:22:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+   22 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+15:06:39 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -Igpio_driver/Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+../Drivers/src/stem32f407xx_gpio_driver.c:8:10: fatal error: stm32f407xx_gpio_driver.h: No such file or directory
+    8 | #include "stm32f407xx_gpio_driver.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+15:21:42 **** Clean-only build of configuration Debug for project gpio_driver ****
+make -j12 clean 
+rm -rf ./Startup/startup_stm32f446retx.d ./Startup/startup_stm32f446retx.o
+rm -rf ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su
+rm -rf ./Drivers/src/stem32f407xx_gpio_driver.cyclo ./Drivers/src/stem32f407xx_gpio_driver.d ./Drivers/src/stem32f407xx_gpio_driver.o ./Drivers/src/stem32f407xx_gpio_driver.su
+rm -rf default.size.stdout gpio_driver.elf gpio_driver.list gpio_driver.map
+ 
+15:21:42 **** Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc -mcpu=cortex-m4 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Startup/startup_stm32f446retx.d" -MT"Startup/startup_stm32f446retx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Startup/startup_stm32f446retx.o" "../Startup/startup_stm32f446retx.s"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+In file included from ../Drivers/inc/stm32f407xx_gpio_driver.h:11,
+                 from ../Drivers/src/stem32f407xx_gpio_driver.c:8:
+../Drivers/inc/stem32f446x.h:66:10: error: unknown type name 'uint32_t'
+   66 | volatile uint32_t MODER;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:1:1: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+  +++ |+#include <stdint.h>
+    1 | /*
+../Drivers/inc/stem32f446x.h:67:10: error: unknown type name 'uint32_t'
+   67 | volatile uint32_t OTYPER;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:67:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:68:10: error: unknown type name 'uint32_t'
+   68 | volatile uint32_t OSPEEDER;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:68:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:69:10: error: unknown type name 'uint32_t'
+   69 | volatile uint32_t PUPDR;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:69:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:70:10: error: unknown type name 'uint32_t'
+   70 | volatile uint32_t IDR;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:70:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:71:10: error: unknown type name 'uint32_t'
+   71 | volatile uint32_t ODR;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:71:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:72:10: error: unknown type name 'uint32_t'
+   72 | volatile uint32_t BSRR;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:72:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:73:10: error: unknown type name 'uint32_t'
+   73 | volatile uint32_t LCKR;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:73:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:74:10: error: unknown type name 'uint32_t'
+   74 | volatile uint32_t AFR[2];
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:74:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:157:10: error: unknown type name 'uint32_t'
+  157 | volatile uint32_t CR; //0X00
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:157:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:158:4: error: unknown type name 'uint32_t'
+  158 | vo uint32_t PLL_CFGR; //0X04
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:158:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:159:10: error: unknown type name 'uint32_t'
+  159 | volatile uint32_t CFGR;//0X08
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:159:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:160:4: error: unknown type name 'uint32_t'
+  160 | vo uint32_t CIR; //0X0C
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:160:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:161:10: error: unknown type name 'uint32_t'
+  161 | volatile uint32_t AHB1_RSTR;//0X10
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:161:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:162:4: error: unknown type name 'uint32_t'
+  162 | vo uint32_t AHB2_RSTR;//0X14
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:162:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:163:10: error: unknown type name 'uint32_t'
+  163 | volatile uint32_t AHB3_RSTR;//0X18
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:163:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:164:1: error: unknown type name 'uint32_t'
+  164 | uint32_t Reserved_1;//0x1c
+      | ^~~~~~~~
+../Drivers/inc/stem32f446x.h:164:1: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:165:10: error: unknown type name 'uint32_t'
+  165 | volatile uint32_t APB1_RSRTR;//0X20
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:165:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:166:4: error: unknown type name 'uint32_t'
+  166 | vo uint32_t APB2_RSTR;//0X24
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:166:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:167:1: error: unknown type name 'uint32_t'
+  167 | uint32_t Reserved_2;//0X28
+      | ^~~~~~~~
+../Drivers/inc/stem32f446x.h:167:1: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:168:1: error: unknown type name 'uint32_t'
+  168 | uint32_t Reserved_3;//0x2c
+      | ^~~~~~~~
+../Drivers/inc/stem32f446x.h:168:1: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:169:10: error: unknown type name 'uint32_t'
+  169 | volatile uint32_t AHB1_ENR;//0x30
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:169:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:170:4: error: unknown type name 'uint32_t'
+  170 | vo uint32_t AHB2_ENR;//0X34
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:170:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:171:10: error: unknown type name 'uint32_t'
+  171 | volatile uint32_t AHB3_ENR;//0X38
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:171:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:172:4: error: unknown type name 'uint32_t'
+  172 | vo uint32_t Reserved_4;//0X3C
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:172:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:173:10: error: unknown type name 'uint32_t'
+  173 | volatile uint32_t APB1_ENR;//0x40
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:173:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:174:4: error: unknown type name 'uint32_t'
+  174 | vo uint32_t APB2_ENR;//0X44
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:174:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:175:10: error: unknown type name 'uint32_t'
+  175 | volatile uint32_t Reserved_5;//0X48
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:175:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:176:4: error: unknown type name 'uint32_t'
+  176 | vo uint32_t Reserved_6;//0x4c
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:176:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:177:10: error: unknown type name 'uint32_t'
+  177 | volatile uint32_t AHB1_LPENR;//0x50
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:177:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:178:4: error: unknown type name 'uint32_t'
+  178 | vo uint32_t AHB2_LPENR;//0X54
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:178:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:179:10: error: unknown type name 'uint32_t'
+  179 | volatile uint32_t AHB3_LPENR;//0X58
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:179:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:180:4: error: unknown type name 'uint32_t'
+  180 | vo uint32_t Reserved_7;//0X5C
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:180:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:181:10: error: unknown type name 'uint32_t'
+  181 | volatile uint32_t APB1_LPENR;//0X60
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:181:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:182:4: error: unknown type name 'uint32_t'
+  182 | vo uint32_t APB2_LPENR;//0X64
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:182:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:183:10: error: unknown type name 'uint32_t'
+  183 | volatile uint32_t Reserved_8;//0X68
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:183:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Src/main.c:22:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+   22 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+../Drivers/inc/stem32f446x.h:184:4: error: unknown type name 'uint32_t'
+  184 | vo uint32_t Reserved_9;//0x6C
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:184:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:185:10: error: unknown type name 'uint32_t'
+  185 | volatile uint32_t CSR;//0x74
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:185:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:186:4: error: unknown type name 'uint32_t'
+  186 | vo uint32_t Reserved_10;//0X78
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:186:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:187:4: error: unknown type name 'uint32_t'
+  187 | vo uint32_t Reserved_11;//0X7C
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:187:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:188:4: error: unknown type name 'uint32_t'
+  188 | vo uint32_t SS_CGR;//0X80
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:188:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:189:4: error: unknown type name 'uint32_t'
+  189 | vo uint32_t PLLI2_SCFGR;//0X84
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:189:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:190:4: error: unknown type name 'uint32_t'
+  190 | vo uint32_t PLL_SAI_CFGR;//0X88
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:190:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:191:4: error: unknown type name 'uint32_t'
+  191 | vo uint32_t DCK_CFGR;//0X8C
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:191:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:192:4: error: unknown type name 'uint32_t'
+  192 | vo uint32_t CK_GATENR;//0X90
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:192:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:193:4: error: unknown type name 'uint32_t'
+  193 | vo uint32_t DCK_CFGR2;//0X94
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:193:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:14:9: error: unknown type name 'uint8_t'
+   14 |         uint8_t GPIO_PinNumber;
+      |         ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:12:1: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+   11 | #include "stem32f446x.h"
+  +++ |+#include <stdint.h>
+   12 | typedef struct
+../Drivers/inc/stm32f407xx_gpio_driver.h:15:9: error: unknown type name 'uint8_t'
+   15 |         uint8_t GPIO_PinMode;
+      |         ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:15:9: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:16:9: error: unknown type name 'uint8_t'
+   16 |         uint8_t GPIO_PinSpeed;
+      |         ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:16:9: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:17:9: error: unknown type name 'uint8_t'
+   17 |         uint8_t GPIO_PinOPType;
+      |         ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:17:9: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:18:9: error: unknown type name 'uint8_t'
+   18 |         uint8_t GPIO_PUPD;
+      |         ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:18:9: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:19:9: error: unknown type name 'uint8_t'
+   19 |         uint8_t GPIO_PinAlternate;
+      |         ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:19:9: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:49:9: warning: "GPIO_OUTPUT_HIGH_SPEED" redefined
+   49 | #define GPIO_OUTPUT_HIGH_SPEED 3
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:47:9: note: this is the location of the previous definition
+   47 | #define GPIO_OUTPUT_HIGH_SPEED 1
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:63:9: warning: "GPIO_ALT_FUN0" redefined
+   63 | #define GPIO_ALT_FUN0 2
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:62:9: note: this is the location of the previous definition
+   62 | #define GPIO_ALT_FUN0 1
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:64:9: warning: "GPIO_ALT_FUN0" redefined
+   64 | #define GPIO_ALT_FUN0 3
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:63:9: note: this is the location of the previous definition
+   63 | #define GPIO_ALT_FUN0 2
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:65:9: warning: "GPIO_ALT_FUN0" redefined
+   65 | #define GPIO_ALT_FUN0 4
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:64:9: note: this is the location of the previous definition
+   64 | #define GPIO_ALT_FUN0 3
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:66:9: warning: "GPIO_ALT_FUN0" redefined
+   66 | #define GPIO_ALT_FUN0 5
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:65:9: note: this is the location of the previous definition
+   65 | #define GPIO_ALT_FUN0 4
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:67:9: warning: "GPIO_ALT_FUN0" redefined
+   67 | #define GPIO_ALT_FUN0 6
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:66:9: note: this is the location of the previous definition
+   66 | #define GPIO_ALT_FUN0 5
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:68:9: warning: "GPIO_ALT_FUN0" redefined
+   68 | #define GPIO_ALT_FUN0 7
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:67:9: note: this is the location of the previous definition
+   67 | #define GPIO_ALT_FUN0 6
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:69:9: warning: "GPIO_ALT_FUN0" redefined
+   69 | #define GPIO_ALT_FUN0 8
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:68:9: note: this is the location of the previous definition
+   68 | #define GPIO_ALT_FUN0 7
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:70:9: warning: "GPIO_ALT_FUN0" redefined
+   70 | #define GPIO_ALT_FUN0 9
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:69:9: note: this is the location of the previous definition
+   69 | #define GPIO_ALT_FUN0 8
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:71:9: warning: "GPIO_ALT_FUN0" redefined
+   71 | #define GPIO_ALT_FUN0 10
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:70:9: note: this is the location of the previous definition
+   70 | #define GPIO_ALT_FUN0 9
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:72:9: warning: "GPIO_ALT_FUN0" redefined
+   72 | #define GPIO_ALT_FUN0 11
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:71:9: note: this is the location of the previous definition
+   71 | #define GPIO_ALT_FUN0 10
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:73:9: warning: "GPIO_ALT_FUN0" redefined
+   73 | #define GPIO_ALT_FUN0 12
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:72:9: note: this is the location of the previous definition
+   72 | #define GPIO_ALT_FUN0 11
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:74:9: warning: "GPIO_ALT_FUN0" redefined
+   74 | #define GPIO_ALT_FUN0 13
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:73:9: note: this is the location of the previous definition
+   73 | #define GPIO_ALT_FUN0 12
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:75:9: warning: "GPIO_ALT_FUN0" redefined
+   75 | #define GPIO_ALT_FUN0 14
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:74:9: note: this is the location of the previous definition
+   74 | #define GPIO_ALT_FUN0 13
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:76:9: warning: "GPIO_ALT_FUN0" redefined
+   76 | #define GPIO_ALT_FUN0 15
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:75:9: note: this is the location of the previous definition
+   75 | #define GPIO_ALT_FUN0 14
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:96:52: error: unknown type name 'uint8_t'
+   96 | void GPIO_PericClockControl(GPIO_RegDef_t *pGPIOx, uint8_t EnOrDi);
+      |                                                    ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:96:52: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:101:1: error: unknown type name 'uint8_t'
+  101 | uint8_t GPIO_ReadFromInputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber);
+      | ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:101:1: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:101:54: error: unknown type name 'uint8_t'
+  101 | uint8_t GPIO_ReadFromInputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber);
+      |                                                      ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:101:54: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:102:1: error: unknown type name 'uint16_t'
+  102 | uint16_t GPIO_ReadFromInputPort(GPIO_RegDef_t *pGPIOx);
+      | ^~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:102:1: note: 'uint16_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:104:51: error: unknown type name 'uint8_t'
+  104 | void GPIO_WriteToOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber, uint8_t value);
+      |                                                   ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:104:51: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:104:75: error: unknown type name 'uint8_t'
+  104 | void GPIO_WriteToOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber, uint8_t value);
+      |                                                                           ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:104:75: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:105:52: error: unknown type name 'uint8_t'
+  105 | void GPIO_WriteToOutputPort(GPIO_RegDef_t *pGPIOx, uint8_t value);
+      |                                                    ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:105:52: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:107:50: error: unknown type name 'uint8_t'
+  107 | void GPIO_ToggleOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber);
+      |                                                  ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:107:50: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:9:52: error: unknown type name 'uint8_t'
+    9 | void GPIO_PericClockControl(GPIO_RegDef_t *pGPIOx, uint8_t EnOrDi)
+      |                                                    ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:9:1: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+    8 | #include "stm32f407xx_gpio_driver.h"
+  +++ |+#include <stdint.h>
+    9 | void GPIO_PericClockControl(GPIO_RegDef_t *pGPIOx, uint8_t EnOrDi)
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_Init':
+../Drivers/src/stem32f407xx_gpio_driver.c:89:9: error: unknown type name 'uint32_t'
+   89 |         uint32_t temp=0;
+      |         ^~~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:89:9: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:90:9: error: implicit declaration of function 'GPIO_PericClockControl' [-Wimplicit-function-declaration]
+   90 |         GPIO_PericClockControl(pGPIO_Handle->pGPIOx,ENABLE);
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c: At top level:
+../Drivers/src/stem32f407xx_gpio_driver.c:97:1: error: unknown type name 'uint8_t'
+   97 | uint8_t GPIO_ReadFromInputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber);
+      | ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:97:1: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:97:54: error: unknown type name 'uint8_t'
+   97 | uint8_t GPIO_ReadFromInputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber);
+      |                                                      ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:97:54: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:98:1: error: unknown type name 'uint16_t'
+   98 | uint16_t GPIO_ReadFromInputPort(GPIO_RegDef_t *pGPIOx);
+      | ^~~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:98:1: note: 'uint16_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:100:51: error: unknown type name 'uint8_t'
+  100 | void GPIO_WriteToOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber, uint8_t value);
+      |                                                   ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:100:51: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:100:75: error: unknown type name 'uint8_t'
+  100 | void GPIO_WriteToOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber, uint8_t value);
+      |                                                                           ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:100:75: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:101:52: error: unknown type name 'uint8_t'
+  101 | void GPIO_WriteToOutputPort(GPIO_RegDef_t *pGPIOx, uint8_t value);
+      |                                                    ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:101:52: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:103:50: error: unknown type name 'uint8_t'
+  103 | void GPIO_ToggleOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber);
+      |                                                  ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:103:50: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+15:22:30 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+In file included from ../Drivers/inc/stm32f407xx_gpio_driver.h:11,
+                 from ../Drivers/src/stem32f407xx_gpio_driver.c:8:
+../Drivers/inc/stem32f446x.h:66:10: error: unknown type name 'uint32_t'
+   66 | volatile uint32_t MODER;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:1:1: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+  +++ |+#include <stdint.h>
+    1 | /*
+../Drivers/inc/stem32f446x.h:67:10: error: unknown type name 'uint32_t'
+   67 | volatile uint32_t OTYPER;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:67:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:68:10: error: unknown type name 'uint32_t'
+   68 | volatile uint32_t OSPEEDER;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:68:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:69:10: error: unknown type name 'uint32_t'
+   69 | volatile uint32_t PUPDR;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:69:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:70:10: error: unknown type name 'uint32_t'
+   70 | volatile uint32_t IDR;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:70:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:71:10: error: unknown type name 'uint32_t'
+   71 | volatile uint32_t ODR;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:71:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:72:10: error: unknown type name 'uint32_t'
+   72 | volatile uint32_t BSRR;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:72:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:73:10: error: unknown type name 'uint32_t'
+   73 | volatile uint32_t LCKR;
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:73:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:74:10: error: unknown type name 'uint32_t'
+   74 | volatile uint32_t AFR[2];
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:74:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:157:10: error: unknown type name 'uint32_t'
+  157 | volatile uint32_t CR; //0X00
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:157:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:158:4: error: unknown type name 'uint32_t'
+  158 | vo uint32_t PLL_CFGR; //0X04
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:158:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:159:10: error: unknown type name 'uint32_t'
+  159 | volatile uint32_t CFGR;//0X08
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:159:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:160:4: error: unknown type name 'uint32_t'
+  160 | vo uint32_t CIR; //0X0C
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:160:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:161:10: error: unknown type name 'uint32_t'
+  161 | volatile uint32_t AHB1_RSTR;//0X10
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:161:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:162:4: error: unknown type name 'uint32_t'
+  162 | vo uint32_t AHB2_RSTR;//0X14
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:162:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:163:10: error: unknown type name 'uint32_t'
+  163 | volatile uint32_t AHB3_RSTR;//0X18
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:163:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:164:1: error: unknown type name 'uint32_t'
+  164 | uint32_t Reserved_1;//0x1c
+      | ^~~~~~~~
+../Drivers/inc/stem32f446x.h:164:1: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:165:10: error: unknown type name 'uint32_t'
+  165 | volatile uint32_t APB1_RSRTR;//0X20
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:165:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:166:4: error: unknown type name 'uint32_t'
+  166 | vo uint32_t APB2_RSTR;//0X24
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:166:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:167:1: error: unknown type name 'uint32_t'
+  167 | uint32_t Reserved_2;//0X28
+      | ^~~~~~~~
+../Drivers/inc/stem32f446x.h:167:1: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:168:1: error: unknown type name 'uint32_t'
+  168 | uint32_t Reserved_3;//0x2c
+      | ^~~~~~~~
+../Drivers/inc/stem32f446x.h:168:1: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:169:10: error: unknown type name 'uint32_t'
+  169 | volatile uint32_t AHB1_ENR;//0x30
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:169:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:170:4: error: unknown type name 'uint32_t'
+  170 | vo uint32_t AHB2_ENR;//0X34
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:170:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:171:10: error: unknown type name 'uint32_t'
+  171 | volatile uint32_t AHB3_ENR;//0X38
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:171:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:172:4: error: unknown type name 'uint32_t'
+  172 | vo uint32_t Reserved_4;//0X3C
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:172:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:173:10: error: unknown type name 'uint32_t'
+  173 | volatile uint32_t APB1_ENR;//0x40
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:173:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:174:4: error: unknown type name 'uint32_t'
+  174 | vo uint32_t APB2_ENR;//0X44
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:174:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:175:10: error: unknown type name 'uint32_t'
+  175 | volatile uint32_t Reserved_5;//0X48
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:175:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:176:4: error: unknown type name 'uint32_t'
+  176 | vo uint32_t Reserved_6;//0x4c
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:176:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:177:10: error: unknown type name 'uint32_t'
+  177 | volatile uint32_t AHB1_LPENR;//0x50
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:177:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:178:4: error: unknown type name 'uint32_t'
+  178 | vo uint32_t AHB2_LPENR;//0X54
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:178:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:179:10: error: unknown type name 'uint32_t'
+  179 | volatile uint32_t AHB3_LPENR;//0X58
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:179:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:180:4: error: unknown type name 'uint32_t'
+  180 | vo uint32_t Reserved_7;//0X5C
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:180:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:181:10: error: unknown type name 'uint32_t'
+  181 | volatile uint32_t APB1_LPENR;//0X60
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:181:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:182:4: error: unknown type name 'uint32_t'
+  182 | vo uint32_t APB2_LPENR;//0X64
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:182:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:183:10: error: unknown type name 'uint32_t'
+  183 | volatile uint32_t Reserved_8;//0X68
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:183:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:184:4: error: unknown type name 'uint32_t'
+  184 | vo uint32_t Reserved_9;//0x6C
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:184:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:185:10: error: unknown type name 'uint32_t'
+  185 | volatile uint32_t CSR;//0x74
+      |          ^~~~~~~~
+../Drivers/inc/stem32f446x.h:185:10: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:186:4: error: unknown type name 'uint32_t'
+  186 | vo uint32_t Reserved_10;//0X78
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:186:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:187:4: error: unknown type name 'uint32_t'
+  187 | vo uint32_t Reserved_11;//0X7C
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:187:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:188:4: error: unknown type name 'uint32_t'
+  188 | vo uint32_t SS_CGR;//0X80
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:188:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:189:4: error: unknown type name 'uint32_t'
+  189 | vo uint32_t PLLI2_SCFGR;//0X84
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:189:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:190:4: error: unknown type name 'uint32_t'
+  190 | vo uint32_t PLL_SAI_CFGR;//0X88
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:190:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:191:4: error: unknown type name 'uint32_t'
+  191 | vo uint32_t DCK_CFGR;//0X8C
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:191:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:192:4: error: unknown type name 'uint32_t'
+  192 | vo uint32_t CK_GATENR;//0X90
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:192:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stem32f446x.h:193:4: error: unknown type name 'uint32_t'
+  193 | vo uint32_t DCK_CFGR2;//0X94
+      |    ^~~~~~~~
+../Drivers/inc/stem32f446x.h:193:4: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:14:9: error: unknown type name 'uint8_t'
+   14 |         uint8_t GPIO_PinNumber;
+      |         ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:12:1: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+   11 | #include "stem32f446x.h"
+  +++ |+#include <stdint.h>
+   12 | typedef struct
+../Drivers/inc/stm32f407xx_gpio_driver.h:15:9: error: unknown type name 'uint8_t'
+   15 |         uint8_t GPIO_PinMode;
+      |         ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:15:9: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:16:9: error: unknown type name 'uint8_t'
+   16 |         uint8_t GPIO_PinSpeed;
+      |         ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:16:9: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:17:9: error: unknown type name 'uint8_t'
+   17 |         uint8_t GPIO_PinOPType;
+      |         ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:17:9: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:18:9: error: unknown type name 'uint8_t'
+   18 |         uint8_t GPIO_PUPD;
+      |         ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:18:9: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:19:9: error: unknown type name 'uint8_t'
+   19 |         uint8_t GPIO_PinAlternate;
+      |         ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:19:9: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:49:9: warning: "GPIO_OUTPUT_HIGH_SPEED" redefined
+   49 | #define GPIO_OUTPUT_HIGH_SPEED 3
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:47:9: note: this is the location of the previous definition
+   47 | #define GPIO_OUTPUT_HIGH_SPEED 1
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:63:9: warning: "GPIO_ALT_FUN0" redefined
+   63 | #define GPIO_ALT_FUN0 2
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:62:9: note: this is the location of the previous definition
+   62 | #define GPIO_ALT_FUN0 1
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:64:9: warning: "GPIO_ALT_FUN0" redefined
+   64 | #define GPIO_ALT_FUN0 3
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:63:9: note: this is the location of the previous definition
+   63 | #define GPIO_ALT_FUN0 2
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:65:9: warning: "GPIO_ALT_FUN0" redefined
+   65 | #define GPIO_ALT_FUN0 4
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:64:9: note: this is the location of the previous definition
+   64 | #define GPIO_ALT_FUN0 3
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:66:9: warning: "GPIO_ALT_FUN0" redefined
+   66 | #define GPIO_ALT_FUN0 5
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:65:9: note: this is the location of the previous definition
+   65 | #define GPIO_ALT_FUN0 4
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:67:9: warning: "GPIO_ALT_FUN0" redefined
+   67 | #define GPIO_ALT_FUN0 6
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:66:9: note: this is the location of the previous definition
+   66 | #define GPIO_ALT_FUN0 5
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:68:9: warning: "GPIO_ALT_FUN0" redefined
+   68 | #define GPIO_ALT_FUN0 7
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:67:9: note: this is the location of the previous definition
+   67 | #define GPIO_ALT_FUN0 6
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:69:9: warning: "GPIO_ALT_FUN0" redefined
+   69 | #define GPIO_ALT_FUN0 8
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:68:9: note: this is the location of the previous definition
+   68 | #define GPIO_ALT_FUN0 7
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:70:9: warning: "GPIO_ALT_FUN0" redefined
+   70 | #define GPIO_ALT_FUN0 9
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:69:9: note: this is the location of the previous definition
+   69 | #define GPIO_ALT_FUN0 8
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:71:9: warning: "GPIO_ALT_FUN0" redefined
+   71 | #define GPIO_ALT_FUN0 10
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:70:9: note: this is the location of the previous definition
+   70 | #define GPIO_ALT_FUN0 9
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:72:9: warning: "GPIO_ALT_FUN0" redefined
+   72 | #define GPIO_ALT_FUN0 11
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:71:9: note: this is the location of the previous definition
+   71 | #define GPIO_ALT_FUN0 10
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:73:9: warning: "GPIO_ALT_FUN0" redefined
+   73 | #define GPIO_ALT_FUN0 12
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:72:9: note: this is the location of the previous definition
+   72 | #define GPIO_ALT_FUN0 11
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:74:9: warning: "GPIO_ALT_FUN0" redefined
+   74 | #define GPIO_ALT_FUN0 13
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:73:9: note: this is the location of the previous definition
+   73 | #define GPIO_ALT_FUN0 12
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:75:9: warning: "GPIO_ALT_FUN0" redefined
+   75 | #define GPIO_ALT_FUN0 14
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:74:9: note: this is the location of the previous definition
+   74 | #define GPIO_ALT_FUN0 13
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:76:9: warning: "GPIO_ALT_FUN0" redefined
+   76 | #define GPIO_ALT_FUN0 15
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:75:9: note: this is the location of the previous definition
+   75 | #define GPIO_ALT_FUN0 14
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:96:52: error: unknown type name 'uint8_t'
+   96 | void GPIO_PericClockControl(GPIO_RegDef_t *pGPIOx, uint8_t EnOrDi);
+      |                                                    ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:96:52: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:101:1: error: unknown type name 'uint8_t'
+  101 | uint8_t GPIO_ReadFromInputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber);
+      | ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:101:1: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:101:54: error: unknown type name 'uint8_t'
+  101 | uint8_t GPIO_ReadFromInputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber);
+      |                                                      ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:101:54: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:102:1: error: unknown type name 'uint16_t'
+  102 | uint16_t GPIO_ReadFromInputPort(GPIO_RegDef_t *pGPIOx);
+      | ^~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:102:1: note: 'uint16_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:104:51: error: unknown type name 'uint8_t'
+  104 | void GPIO_WriteToOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber, uint8_t value);
+      |                                                   ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:104:51: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:104:75: error: unknown type name 'uint8_t'
+  104 | void GPIO_WriteToOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber, uint8_t value);
+      |                                                                           ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:104:75: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:105:52: error: unknown type name 'uint8_t'
+  105 | void GPIO_WriteToOutputPort(GPIO_RegDef_t *pGPIOx, uint8_t value);
+      |                                                    ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:105:52: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/inc/stm32f407xx_gpio_driver.h:107:50: error: unknown type name 'uint8_t'
+  107 | void GPIO_ToggleOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber);
+      |                                                  ^~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:107:50: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:9:52: error: unknown type name 'uint8_t'
+    9 | void GPIO_PericClockControl(GPIO_RegDef_t *pGPIOx, uint8_t EnOrDi)
+      |                                                    ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:9:1: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+    8 | #include "stm32f407xx_gpio_driver.h"
+  +++ |+#include <stdint.h>
+    9 | void GPIO_PericClockControl(GPIO_RegDef_t *pGPIOx, uint8_t EnOrDi)
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_Init':
+../Drivers/src/stem32f407xx_gpio_driver.c:89:9: error: unknown type name 'uint32_t'
+   89 |         uint32_t temp=0;
+      |         ^~~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:89:9: note: 'uint32_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:90:9: error: implicit declaration of function 'GPIO_PericClockControl' [-Wimplicit-function-declaration]
+   90 |         GPIO_PericClockControl(pGPIO_Handle->pGPIOx,ENABLE);
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c: At top level:
+../Drivers/src/stem32f407xx_gpio_driver.c:97:1: error: unknown type name 'uint8_t'
+   97 | uint8_t GPIO_ReadFromInputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber);
+      | ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:97:1: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:97:54: error: unknown type name 'uint8_t'
+   97 | uint8_t GPIO_ReadFromInputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber);
+      |                                                      ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:97:54: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:98:1: error: unknown type name 'uint16_t'
+   98 | uint16_t GPIO_ReadFromInputPort(GPIO_RegDef_t *pGPIOx);
+      | ^~~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:98:1: note: 'uint16_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:100:51: error: unknown type name 'uint8_t'
+  100 | void GPIO_WriteToOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber, uint8_t value);
+      |                                                   ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:100:51: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:100:75: error: unknown type name 'uint8_t'
+  100 | void GPIO_WriteToOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber, uint8_t value);
+      |                                                                           ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:100:75: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:101:52: error: unknown type name 'uint8_t'
+  101 | void GPIO_WriteToOutputPort(GPIO_RegDef_t *pGPIOx, uint8_t value);
+      |                                                    ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:101:52: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+../Drivers/src/stem32f407xx_gpio_driver.c:103:50: error: unknown type name 'uint8_t'
+  103 | void GPIO_ToggleOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber);
+      |                                                  ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:103:50: note: 'uint8_t' is defined in header '<stdint.h>'; this is probably fixable by adding '#include <stdint.h>'
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+15:24:22 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+In file included from ../Drivers/src/stem32f407xx_gpio_driver.c:8:
+../Drivers/inc/stm32f407xx_gpio_driver.h:49:9: warning: "GPIO_OUTPUT_HIGH_SPEED" redefined
+   49 | #define GPIO_OUTPUT_HIGH_SPEED 3
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:47:9: note: this is the location of the previous definition
+   47 | #define GPIO_OUTPUT_HIGH_SPEED 1
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:63:9: warning: "GPIO_ALT_FUN0" redefined
+   63 | #define GPIO_ALT_FUN0 2
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:62:9: note: this is the location of the previous definition
+   62 | #define GPIO_ALT_FUN0 1
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:64:9: warning: "GPIO_ALT_FUN0" redefined
+   64 | #define GPIO_ALT_FUN0 3
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:63:9: note: this is the location of the previous definition
+   63 | #define GPIO_ALT_FUN0 2
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:65:9: warning: "GPIO_ALT_FUN0" redefined
+   65 | #define GPIO_ALT_FUN0 4
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:64:9: note: this is the location of the previous definition
+   64 | #define GPIO_ALT_FUN0 3
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:66:9: warning: "GPIO_ALT_FUN0" redefined
+   66 | #define GPIO_ALT_FUN0 5
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:65:9: note: this is the location of the previous definition
+   65 | #define GPIO_ALT_FUN0 4
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:67:9: warning: "GPIO_ALT_FUN0" redefined
+   67 | #define GPIO_ALT_FUN0 6
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:66:9: note: this is the location of the previous definition
+   66 | #define GPIO_ALT_FUN0 5
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:68:9: warning: "GPIO_ALT_FUN0" redefined
+   68 | #define GPIO_ALT_FUN0 7
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:67:9: note: this is the location of the previous definition
+   67 | #define GPIO_ALT_FUN0 6
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:69:9: warning: "GPIO_ALT_FUN0" redefined
+   69 | #define GPIO_ALT_FUN0 8
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:68:9: note: this is the location of the previous definition
+   68 | #define GPIO_ALT_FUN0 7
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:70:9: warning: "GPIO_ALT_FUN0" redefined
+   70 | #define GPIO_ALT_FUN0 9
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:69:9: note: this is the location of the previous definition
+   69 | #define GPIO_ALT_FUN0 8
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:71:9: warning: "GPIO_ALT_FUN0" redefined
+   71 | #define GPIO_ALT_FUN0 10
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:70:9: note: this is the location of the previous definition
+   70 | #define GPIO_ALT_FUN0 9
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:72:9: warning: "GPIO_ALT_FUN0" redefined
+   72 | #define GPIO_ALT_FUN0 11
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:71:9: note: this is the location of the previous definition
+   71 | #define GPIO_ALT_FUN0 10
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:73:9: warning: "GPIO_ALT_FUN0" redefined
+   73 | #define GPIO_ALT_FUN0 12
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:72:9: note: this is the location of the previous definition
+   72 | #define GPIO_ALT_FUN0 11
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:74:9: warning: "GPIO_ALT_FUN0" redefined
+   74 | #define GPIO_ALT_FUN0 13
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:73:9: note: this is the location of the previous definition
+   73 | #define GPIO_ALT_FUN0 12
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:75:9: warning: "GPIO_ALT_FUN0" redefined
+   75 | #define GPIO_ALT_FUN0 14
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:74:9: note: this is the location of the previous definition
+   74 | #define GPIO_ALT_FUN0 13
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:76:9: warning: "GPIO_ALT_FUN0" redefined
+   76 | #define GPIO_ALT_FUN0 15
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:75:9: note: this is the location of the previous definition
+   75 | #define GPIO_ALT_FUN0 14
+      |         ^~~~~~~~~~~~~
+In file included from ../Drivers/inc/stm32f407xx_gpio_driver.h:11:
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_PericClockControl':
+../Drivers/inc/stem32f446x.h:203:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  203 | #define GPIOA_PCLK_EN() (RCC->AHB1ENR|=(1U<<1))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:15:25: note: in expansion of macro 'GPIOA_PCLK_EN'
+   15 |                         GPIOA_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:204:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  204 | #define GPIOB_PCLK_EN() (RCC->AHB1ENR|=(1U<<2))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:19:25: note: in expansion of macro 'GPIOB_PCLK_EN'
+   19 |                         GPIOB_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:205:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  205 | #define GPIOC_PCLK_EN() (RCC->AHB1ENR|=(1U<<3))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:23:25: note: in expansion of macro 'GPIOC_PCLK_EN'
+   23 |                         GPIOC_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:206:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  206 | #define GPIOD_PCLK_EN() (RCC->AHB1ENR|=(1U<<4))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:27:25: note: in expansion of macro 'GPIOD_PCLK_EN'
+   27 |                         GPIOD_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:207:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  207 | #define GPIOE_PCLK_EN() (RCC->AHB1ENR|=(1U<<5))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:31:25: note: in expansion of macro 'GPIOE_PCLK_EN'
+   31 |                         GPIOE_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:208:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  208 | #define GPIOF_PCLK_EN() (RCC->AHB1ENR|=(1U<<6))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:35:25: note: in expansion of macro 'GPIOF_PCLK_EN'
+   35 |                         GPIOF_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:209:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  209 | #define GPIOG_PCLK_EN() (RCC->AHB1ENR|=(1U<<7))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:39:25: note: in expansion of macro 'GPIOG_PCLK_EN'
+   39 |                         GPIOG_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:210:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  210 | #define GPIOH_PCLK_EN() (RCC->AHB1ENR|=(1U<<8))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:43:25: note: in expansion of macro 'GPIOH_PCLK_EN'
+   43 |                         GPIOH_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:203:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  203 | #define GPIOA_PCLK_EN() (RCC->AHB1ENR|=(1U<<1))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:50:25: note: in expansion of macro 'GPIOA_PCLK_EN'
+   50 |                         GPIOA_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:204:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  204 | #define GPIOB_PCLK_EN() (RCC->AHB1ENR|=(1U<<2))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:54:25: note: in expansion of macro 'GPIOB_PCLK_EN'
+   54 |                         GPIOB_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:205:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  205 | #define GPIOC_PCLK_EN() (RCC->AHB1ENR|=(1U<<3))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:58:25: note: in expansion of macro 'GPIOC_PCLK_EN'
+   58 |                         GPIOC_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:206:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  206 | #define GPIOD_PCLK_EN() (RCC->AHB1ENR|=(1U<<4))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:62:25: note: in expansion of macro 'GPIOD_PCLK_EN'
+   62 |                         GPIOD_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:207:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  207 | #define GPIOE_PCLK_EN() (RCC->AHB1ENR|=(1U<<5))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:66:25: note: in expansion of macro 'GPIOE_PCLK_EN'
+   66 |                         GPIOE_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:208:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  208 | #define GPIOF_PCLK_EN() (RCC->AHB1ENR|=(1U<<6))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:71:25: note: in expansion of macro 'GPIOF_PCLK_EN'
+   71 |                         GPIOF_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:209:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  209 | #define GPIOG_PCLK_EN() (RCC->AHB1ENR|=(1U<<7))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:75:25: note: in expansion of macro 'GPIOG_PCLK_EN'
+   75 |                         GPIOG_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:210:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  210 | #define GPIOH_PCLK_EN() (RCC->AHB1ENR|=(1U<<8))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:79:25: note: in expansion of macro 'GPIOH_PCLK_EN'
+   79 |                         GPIOH_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+16:39:50 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+In file included from ../Drivers/src/stem32f407xx_gpio_driver.c:8:
+../Drivers/inc/stm32f407xx_gpio_driver.h:49:9: warning: "GPIO_OUTPUT_HIGH_SPEED" redefined
+   49 | #define GPIO_OUTPUT_HIGH_SPEED 3
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:47:9: note: this is the location of the previous definition
+   47 | #define GPIO_OUTPUT_HIGH_SPEED 1
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:63:9: warning: "GPIO_ALT_FUN0" redefined
+   63 | #define GPIO_ALT_FUN0 2
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:62:9: note: this is the location of the previous definition
+   62 | #define GPIO_ALT_FUN0 1
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:64:9: warning: "GPIO_ALT_FUN0" redefined
+   64 | #define GPIO_ALT_FUN0 3
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:63:9: note: this is the location of the previous definition
+   63 | #define GPIO_ALT_FUN0 2
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:65:9: warning: "GPIO_ALT_FUN0" redefined
+   65 | #define GPIO_ALT_FUN0 4
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:64:9: note: this is the location of the previous definition
+   64 | #define GPIO_ALT_FUN0 3
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:66:9: warning: "GPIO_ALT_FUN0" redefined
+   66 | #define GPIO_ALT_FUN0 5
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:65:9: note: this is the location of the previous definition
+   65 | #define GPIO_ALT_FUN0 4
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:67:9: warning: "GPIO_ALT_FUN0" redefined
+   67 | #define GPIO_ALT_FUN0 6
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:66:9: note: this is the location of the previous definition
+   66 | #define GPIO_ALT_FUN0 5
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:68:9: warning: "GPIO_ALT_FUN0" redefined
+   68 | #define GPIO_ALT_FUN0 7
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:67:9: note: this is the location of the previous definition
+   67 | #define GPIO_ALT_FUN0 6
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:69:9: warning: "GPIO_ALT_FUN0" redefined
+   69 | #define GPIO_ALT_FUN0 8
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:68:9: note: this is the location of the previous definition
+   68 | #define GPIO_ALT_FUN0 7
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:70:9: warning: "GPIO_ALT_FUN0" redefined
+   70 | #define GPIO_ALT_FUN0 9
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:69:9: note: this is the location of the previous definition
+   69 | #define GPIO_ALT_FUN0 8
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:71:9: warning: "GPIO_ALT_FUN0" redefined
+   71 | #define GPIO_ALT_FUN0 10
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:70:9: note: this is the location of the previous definition
+   70 | #define GPIO_ALT_FUN0 9
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:72:9: warning: "GPIO_ALT_FUN0" redefined
+   72 | #define GPIO_ALT_FUN0 11
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:71:9: note: this is the location of the previous definition
+   71 | #define GPIO_ALT_FUN0 10
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:73:9: warning: "GPIO_ALT_FUN0" redefined
+   73 | #define GPIO_ALT_FUN0 12
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:72:9: note: this is the location of the previous definition
+   72 | #define GPIO_ALT_FUN0 11
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:74:9: warning: "GPIO_ALT_FUN0" redefined
+   74 | #define GPIO_ALT_FUN0 13
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:73:9: note: this is the location of the previous definition
+   73 | #define GPIO_ALT_FUN0 12
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:75:9: warning: "GPIO_ALT_FUN0" redefined
+   75 | #define GPIO_ALT_FUN0 14
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:74:9: note: this is the location of the previous definition
+   74 | #define GPIO_ALT_FUN0 13
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:76:9: warning: "GPIO_ALT_FUN0" redefined
+   76 | #define GPIO_ALT_FUN0 15
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:75:9: note: this is the location of the previous definition
+   75 | #define GPIO_ALT_FUN0 14
+      |         ^~~~~~~~~~~~~
+In file included from ../Drivers/inc/stm32f407xx_gpio_driver.h:11:
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_PericClockControl':
+../Drivers/inc/stem32f446x.h:208:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  208 | #define GPIOB_PCLK_EN() (RCC->AHB1ENR|=(1U<<2))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:19:25: note: in expansion of macro 'GPIOB_PCLK_EN'
+   19 |                         GPIOB_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:209:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  209 | #define GPIOC_PCLK_EN() (RCC->AHB1ENR|=(1U<<3))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:23:25: note: in expansion of macro 'GPIOC_PCLK_EN'
+   23 |                         GPIOC_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:210:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  210 | #define GPIOD_PCLK_EN() (RCC->AHB1ENR|=(1U<<4))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:27:25: note: in expansion of macro 'GPIOD_PCLK_EN'
+   27 |                         GPIOD_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:211:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  211 | #define GPIOE_PCLK_EN() (RCC->AHB1ENR|=(1U<<5))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:31:25: note: in expansion of macro 'GPIOE_PCLK_EN'
+   31 |                         GPIOE_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:212:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  212 | #define GPIOF_PCLK_EN() (RCC->AHB1ENR|=(1U<<6))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:35:25: note: in expansion of macro 'GPIOF_PCLK_EN'
+   35 |                         GPIOF_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:213:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  213 | #define GPIOG_PCLK_EN() (RCC->AHB1ENR|=(1U<<7))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:39:25: note: in expansion of macro 'GPIOG_PCLK_EN'
+   39 |                         GPIOG_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:214:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  214 | #define GPIOH_PCLK_EN() (RCC->AHB1ENR|=(1U<<8))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:43:25: note: in expansion of macro 'GPIOH_PCLK_EN'
+   43 |                         GPIOH_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:208:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  208 | #define GPIOB_PCLK_EN() (RCC->AHB1ENR|=(1U<<2))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:54:25: note: in expansion of macro 'GPIOB_PCLK_EN'
+   54 |                         GPIOB_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:209:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  209 | #define GPIOC_PCLK_EN() (RCC->AHB1ENR|=(1U<<3))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:58:25: note: in expansion of macro 'GPIOC_PCLK_EN'
+   58 |                         GPIOC_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:210:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  210 | #define GPIOD_PCLK_EN() (RCC->AHB1ENR|=(1U<<4))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:62:25: note: in expansion of macro 'GPIOD_PCLK_EN'
+   62 |                         GPIOD_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:211:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  211 | #define GPIOE_PCLK_EN() (RCC->AHB1ENR|=(1U<<5))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:66:25: note: in expansion of macro 'GPIOE_PCLK_EN'
+   66 |                         GPIOE_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:212:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  212 | #define GPIOF_PCLK_EN() (RCC->AHB1ENR|=(1U<<6))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:71:25: note: in expansion of macro 'GPIOF_PCLK_EN'
+   71 |                         GPIOF_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:213:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  213 | #define GPIOG_PCLK_EN() (RCC->AHB1ENR|=(1U<<7))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:75:25: note: in expansion of macro 'GPIOG_PCLK_EN'
+   75 |                         GPIOG_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+../Drivers/inc/stem32f446x.h:214:31: error: 'RCC_RegDef' has no member named 'AHB1ENR'; did you mean 'AHB1_ENR'?
+  214 | #define GPIOH_PCLK_EN() (RCC->AHB1ENR|=(1U<<8))
+      |                               ^~~~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:79:25: note: in expansion of macro 'GPIOH_PCLK_EN'
+   79 |                         GPIOH_PCLK_EN();
+      |                         ^~~~~~~~~~~~~
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+16:40:27 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+In file included from ../Drivers/src/stem32f407xx_gpio_driver.c:8:
+../Drivers/inc/stm32f407xx_gpio_driver.h:49:9: warning: "GPIO_OUTPUT_HIGH_SPEED" redefined
+   49 | #define GPIO_OUTPUT_HIGH_SPEED 3
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:47:9: note: this is the location of the previous definition
+   47 | #define GPIO_OUTPUT_HIGH_SPEED 1
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:63:9: warning: "GPIO_ALT_FUN0" redefined
+   63 | #define GPIO_ALT_FUN0 2
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:62:9: note: this is the location of the previous definition
+   62 | #define GPIO_ALT_FUN0 1
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:64:9: warning: "GPIO_ALT_FUN0" redefined
+   64 | #define GPIO_ALT_FUN0 3
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:63:9: note: this is the location of the previous definition
+   63 | #define GPIO_ALT_FUN0 2
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:65:9: warning: "GPIO_ALT_FUN0" redefined
+   65 | #define GPIO_ALT_FUN0 4
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:64:9: note: this is the location of the previous definition
+   64 | #define GPIO_ALT_FUN0 3
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:66:9: warning: "GPIO_ALT_FUN0" redefined
+   66 | #define GPIO_ALT_FUN0 5
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:65:9: note: this is the location of the previous definition
+   65 | #define GPIO_ALT_FUN0 4
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:67:9: warning: "GPIO_ALT_FUN0" redefined
+   67 | #define GPIO_ALT_FUN0 6
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:66:9: note: this is the location of the previous definition
+   66 | #define GPIO_ALT_FUN0 5
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:68:9: warning: "GPIO_ALT_FUN0" redefined
+   68 | #define GPIO_ALT_FUN0 7
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:67:9: note: this is the location of the previous definition
+   67 | #define GPIO_ALT_FUN0 6
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:69:9: warning: "GPIO_ALT_FUN0" redefined
+   69 | #define GPIO_ALT_FUN0 8
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:68:9: note: this is the location of the previous definition
+   68 | #define GPIO_ALT_FUN0 7
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:70:9: warning: "GPIO_ALT_FUN0" redefined
+   70 | #define GPIO_ALT_FUN0 9
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:69:9: note: this is the location of the previous definition
+   69 | #define GPIO_ALT_FUN0 8
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:71:9: warning: "GPIO_ALT_FUN0" redefined
+   71 | #define GPIO_ALT_FUN0 10
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:70:9: note: this is the location of the previous definition
+   70 | #define GPIO_ALT_FUN0 9
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:72:9: warning: "GPIO_ALT_FUN0" redefined
+   72 | #define GPIO_ALT_FUN0 11
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:71:9: note: this is the location of the previous definition
+   71 | #define GPIO_ALT_FUN0 10
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:73:9: warning: "GPIO_ALT_FUN0" redefined
+   73 | #define GPIO_ALT_FUN0 12
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:72:9: note: this is the location of the previous definition
+   72 | #define GPIO_ALT_FUN0 11
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:74:9: warning: "GPIO_ALT_FUN0" redefined
+   74 | #define GPIO_ALT_FUN0 13
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:73:9: note: this is the location of the previous definition
+   73 | #define GPIO_ALT_FUN0 12
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:75:9: warning: "GPIO_ALT_FUN0" redefined
+   75 | #define GPIO_ALT_FUN0 14
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:74:9: note: this is the location of the previous definition
+   74 | #define GPIO_ALT_FUN0 13
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:76:9: warning: "GPIO_ALT_FUN0" redefined
+   76 | #define GPIO_ALT_FUN0 15
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:75:9: note: this is the location of the previous definition
+   75 | #define GPIO_ALT_FUN0 14
+      |         ^~~~~~~~~~~~~
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    712	      0	   1568	   2280	    8e8	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+16:57:17 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+In file included from ../Drivers/src/stem32f407xx_gpio_driver.c:8:
+../Drivers/inc/stm32f407xx_gpio_driver.h:64:9: warning: "GPIO_ALT_FUN1" redefined
+   64 | #define GPIO_ALT_FUN1 2
+      |         ^~~~~~~~~~~~~
+../Drivers/inc/stm32f407xx_gpio_driver.h:63:9: note: this is the location of the previous definition
+   63 | #define GPIO_ALT_FUN1 1
+      |         ^~~~~~~~~~~~~
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    712	      0	   1568	   2280	    8e8	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+16:57:36 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    712	      0	   1568	   2280	    8e8	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+16:13:03 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    712	      0	   1568	   2280	    8e8	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+11:09:00 **** Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_ToggleOutputPin':
+../Drivers/src/stem32f407xx_gpio_driver.c:163:22: error: 'value' undeclared (first use in this function)
+  163 |         pGPIOx->ODR^=value;
+      |                      ^~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:163:22: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+11:09:22 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_ToggleOutputPin':
+../Drivers/src/stem32f407xx_gpio_driver.c:163:22: error: 'value' undeclared (first use in this function)
+  163 |         pGPIOx->ODR^=value;
+      |                      ^~~~~
+../Drivers/src/stem32f407xx_gpio_driver.c:163:22: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+11:17:11 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    712	      0	   1568	   2280	    8e8	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+11:51:13 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_WriteToOutputPort':
+../Drivers/src/stem32f407xx_gpio_driver.c:161:1: error: expected identifier before '}' token
+  161 | }
+      | ^
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+11:52:03 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    712	      0	   1568	   2280	    8e8	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+12:21:52 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    712	      0	   1568	   2280	    8e8	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+14:22:21 **** Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+In file included from ../Drivers/inc/stm32f407xx_gpio_driver.h:11,
+                 from ../Drivers/src/stem32f407xx_gpio_driver.c:8:
+../Drivers/inc/stem32f446x.h:8: error: unterminated #ifndef
+    8 | #ifndef INC_STEM32F446X_H_
+In file included from ../Drivers/src/stem32f407xx_gpio_driver.c:9:
+../Drivers/inc/stem32f446x.h:8: error: unterminated #ifndef
+    8 | #ifndef INC_STEM32F446X_H_
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_WriteToOutputPin':
+../Drivers/src/stem32f407xx_gpio_driver.c:157:9: error: expected identifier before '}' token
+  157 |         }
+      |         ^
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:23:32 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+In file included from ../Drivers/inc/stm32f407xx_gpio_driver.h:11,
+                 from ../Drivers/src/stem32f407xx_gpio_driver.c:8:
+../Drivers/inc/stem32f446x.h:8: error: unterminated #ifndef
+    8 | #ifndef INC_STEM32F446X_H_
+In file included from ../Drivers/src/stem32f407xx_gpio_driver.c:9:
+../Drivers/inc/stem32f446x.h:8: error: unterminated #ifndef
+    8 | #ifndef INC_STEM32F446X_H_
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_WriteToOutputPin':
+../Drivers/src/stem32f407xx_gpio_driver.c:157:9: error: expected identifier before '}' token
+  157 |         }
+      |         ^
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:23:34 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+In file included from ../Drivers/inc/stm32f407xx_gpio_driver.h:11,
+                 from ../Drivers/src/stem32f407xx_gpio_driver.c:8:
+../Drivers/inc/stem32f446x.h:8: error: unterminated #ifndef
+    8 | #ifndef INC_STEM32F446X_H_
+In file included from ../Drivers/src/stem32f407xx_gpio_driver.c:9:
+../Drivers/inc/stem32f446x.h:8: error: unterminated #ifndef
+    8 | #ifndef INC_STEM32F446X_H_
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_WriteToOutputPin':
+../Drivers/src/stem32f407xx_gpio_driver.c:157:9: error: expected identifier before '}' token
+  157 |         }
+      |         ^
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:27:27 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_WriteToOutputPin':
+../Drivers/src/stem32f407xx_gpio_driver.c:157:9: error: expected identifier before '}' token
+  157 |         }
+      |         ^
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:27:29 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_WriteToOutputPin':
+../Drivers/src/stem32f407xx_gpio_driver.c:157:9: error: expected identifier before '}' token
+  157 |         }
+      |         ^
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:29:52 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_WriteToOutputPin':
+../Drivers/src/stem32f407xx_gpio_driver.c:157:9: error: expected identifier before '}' token
+  157 |         }
+      |         ^
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:30:27 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+In file included from ../Drivers/inc/stm32f407xx_gpio_driver.h:11,
+                 from ../Drivers/src/stem32f407xx_gpio_driver.c:8:
+../Drivers/inc/stem32f446x.h:157:1: error: expected identifier or '(' before '}' token
+  157 | }
+      | ^
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_WriteToOutputPin':
+../Drivers/src/stem32f407xx_gpio_driver.c:157:9: error: expected identifier before '}' token
+  157 |         }
+      |         ^
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:30:32 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_WriteToOutputPin':
+../Drivers/src/stem32f407xx_gpio_driver.c:157:9: error: expected identifier before '}' token
+  157 |         }
+      |         ^
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:31:21 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+../Drivers/src/stem32f407xx_gpio_driver.c: In function 'GPIO_WriteToOutputPin':
+../Drivers/src/stem32f407xx_gpio_driver.c:157:9: error: expected identifier before '}' token
+  157 |         }
+      |         ^
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stem32f407xx_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:32:20 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    712	      0	   1568	   2280	    8e8	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+14:33:37 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    712	      0	   1568	   2280	    8e8	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+15:00:25 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    712	      0	   1568	   2280	    8e8	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+15:02:48 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    712	      0	   1568	   2280	    8e8	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+12:23:51 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+../Src/main.c: In function 'main':
+../Src/main.c:25:23: warning: variable 'GPIOLed' set but not used [-Wunused-but-set-variable]
+   25 |         GPIO_Handle_t GPIOLed;
+      |                       ^~~~~~~
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    736	      0	   1568	   2304	    900	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+12:33:07 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c: In function 'main':
+../Src/main.c:25:23: warning: variable 'GPIOLed' set but not used [-Wunused-but-set-variable]
+   25 |         GPIO_Handle_t GPIOLed;
+      |                       ^~~~~~~
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    748	      0	   1568	   2316	    90c	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+12:35:13 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c: In function 'main':
+../Src/main.c:25:23: warning: variable 'GPIOLed' set but not used [-Wunused-but-set-variable]
+   25 |         GPIO_Handle_t GPIOLed;
+      |                       ^~~~~~~
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+    752	      0	   1568	   2320	    910	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+12:42:09 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+   1588	      0	   1568	   3156	    c54	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+12:49:52 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+   1680	      0	   1568	   3248	    cb0	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+12:54:21 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1680	      0	   1568	   3248	    cb0	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+12:55:10 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1680	      0	   1568	   3248	    cb0	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+12:55:54 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1680	      0	   1568	   3248	    cb0	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+12:56:47 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1680	      0	   1568	   3248	    cb0	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+12:57:04 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1680	      0	   1568	   3248	    cb0	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+13:02:24 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+   1680	      0	   1568	   3248	    cb0	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+13:02:28 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1680	      0	   1568	   3248	    cb0	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+13:06:42 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+13:06:48 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+13:15:35 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stem32f407xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DSTM32 -DSTM32F4 -DSTM32F446RETx -DNUCLEO_F446RE -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stem32f407xx_gpio_driver.d" -MT"Drivers/src/stem32f407xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stem32f407xx_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_driver.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_driver/STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_driver.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_driver.elf
+ 
+arm-none-eabi-size  gpio_driver.elf 
+arm-none-eabi-objdump -h -S gpio_driver.elf  > "gpio_driver.list"
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_driver.list
+ 
+14:13:33 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:13:33 **** Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc -mcpu=cortex-m4 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Startup/startup_stm32f401retx.d" -MT"Startup/startup_stm32f401retx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Startup/startup_stm32f401retx.o" "../Startup/startup_stm32f401retx.s"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401xx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401xx.d" -MT"Drivers/src/stm32f401xx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401xx.o"
+../Src/main.c:22:4: warning: #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use." [-Wcpp]
+   22 |   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
+      |    ^~~~~~~
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+    664	      0	   1568	   2232	    8b8	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+14:15:37 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:15:37 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+../Src/main.c:20:10: fatal error: stm32f401xx.h: No such file or directory
+   20 | #include "stm32f401xx.h"
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:21:16 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:21:16 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401xx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401xx.d" -MT"Drivers/src/stm32f401xx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401xx.o"
+../Drivers/src/stm32f401xx.c:8:10: fatal error: stm32f401_gpio_driver.h: No such file or directory
+    8 | #include "stm32f401_gpio_driver.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+../Src/main.c:20:10: fatal error: stm32f401xx.h: No such file or directory
+   20 | #include "stm32f401xx.h"
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401xx.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:25:16 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:25:16 **** Clean-only build of configuration Debug for project gpio_entri ****
+make -j12 clean 
+rm -rf ./Startup/startup_stm32f401retx.d ./Startup/startup_stm32f401retx.o
+rm -rf ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su
+rm -rf ./Drivers/src/stm32f401xx.cyclo ./Drivers/src/stm32f401xx.d ./Drivers/src/stm32f401xx.o ./Drivers/src/stm32f401xx.su
+rm -rf default.size.stdout gpio_entri.elf gpio_entri.list gpio_entri.map
+ 
+14:25:16 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc -mcpu=cortex-m4 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Startup/startup_stm32f401retx.d" -MT"Startup/startup_stm32f401retx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Startup/startup_stm32f401retx.o" "../Startup/startup_stm32f401retx.s"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401xx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401xx.d" -MT"Drivers/src/stm32f401xx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401xx.o"
+../Drivers/src/stm32f401xx.c:8:10: fatal error: stm32f401_gpio_driver.h: No such file or directory
+    8 | #include "stm32f401_gpio_driver.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401xx.o] Error 1
+make: *** Waiting for unfinished jobs....
+../Src/main.c:20:10: fatal error: stm32f401xx.h: No such file or directory
+   20 | #include "stm32f401xx.h"
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:28:56 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:28:56 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c:8:10: fatal error: stm32f401_gpio_driver.h: No such file or directory
+    8 | #include "stm32f401_gpio_driver.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+../Src/main.c:20:10: fatal error: stm32f401xx.h: No such file or directory
+   20 | #include "stm32f401xx.h"
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:36:49 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:36:49 **** Clean-only build of configuration Debug for project gpio_entri ****
+make -j12 clean 
+rm -rf ./Startup/startup_stm32f401retx.d ./Startup/startup_stm32f401retx.o
+rm -rf ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su
+rm -rf ./Drivers/src/stm32f401_gpio_driver.cyclo ./Drivers/src/stm32f401_gpio_driver.d ./Drivers/src/stm32f401_gpio_driver.o ./Drivers/src/stm32f401_gpio_driver.su
+rm -rf default.size.stdout gpio_entri.elf gpio_entri.list gpio_entri.map
+ 
+14:36:49 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc -mcpu=cortex-m4 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Startup/startup_stm32f401retx.d" -MT"Startup/startup_stm32f401retx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Startup/startup_stm32f401retx.o" "../Startup/startup_stm32f401retx.s"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c:8:10: fatal error: stm32f401_gpio_driver.h: No such file or directory
+    8 | #include "stm32f401_gpio_driver.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+../Src/main.c:20:10: fatal error: stm32f401xx.h: No such file or directory
+   20 | #include "stm32f401xx.h"
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:37:15 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:37:15 **** Clean-only build of configuration Debug for project gpio_entri ****
+make -j12 clean 
+rm -rf ./Startup/startup_stm32f401retx.d ./Startup/startup_stm32f401retx.o
+rm -rf ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su
+rm -rf ./Drivers/src/stm32f401_gpio_driver.cyclo ./Drivers/src/stm32f401_gpio_driver.d ./Drivers/src/stm32f401_gpio_driver.o ./Drivers/src/stm32f401_gpio_driver.su
+rm -rf default.size.stdout gpio_entri.elf gpio_entri.list gpio_entri.map
+ 
+14:37:15 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc -mcpu=cortex-m4 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Startup/startup_stm32f401retx.d" -MT"Startup/startup_stm32f401retx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Startup/startup_stm32f401retx.o" "../Startup/startup_stm32f401retx.s"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c:8:10: fatal error: stm32f401_gpio_driver.h: No such file or directory
+    8 | #include "stm32f401_gpio_driver.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+../Src/main.c:20:10: fatal error: stm32f401xx.h: No such file or directory
+   20 | #include "stm32f401xx.h"
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:40:37 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:40:38 **** Clean-only build of configuration Debug for project gpio_entri ****
+make -j12 clean 
+rm -rf ./Startup/startup_stm32f401retx.d ./Startup/startup_stm32f401retx.o
+rm -rf ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su
+rm -rf ./Drivers/src/stm32f401_gpio_driver.cyclo ./Drivers/src/stm32f401_gpio_driver.d ./Drivers/src/stm32f401_gpio_driver.o ./Drivers/src/stm32f401_gpio_driver.su
+rm -rf default.size.stdout gpio_entri.elf gpio_entri.list gpio_entri.map
+ 
+14:40:38 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc -mcpu=cortex-m4 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Startup/startup_stm32f401retx.d" -MT"Startup/startup_stm32f401retx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Startup/startup_stm32f401retx.o" "../Startup/startup_stm32f401retx.s"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c:8:10: fatal error: stm32f401_gpio_driver.h: No such file or directory
+    8 | #include "stm32f401_gpio_driver.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+../Src/main.c:20:10: fatal error: stm32f401xx.h: No such file or directory
+   20 | #include "stm32f401xx.h"
+      |          ^~~~~~~~~~~~~~~
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+compilation terminated.
+make: *** Waiting for unfinished jobs....
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:41:42 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:41:42 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c:8:10: fatal error: stm32f401_gpio_driver.h: No such file or directory
+    8 | #include "stm32f401_gpio_driver.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+../Src/main.c:20:10: fatal error: stm32f401xx.h: No such file or directory
+   20 | #include "stm32f401xx.h"
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:42:27 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:42:27 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c:8:10: fatal error: stm32f401_gpio_driver.h: No such file or directory
+    8 | #include "stm32f401_gpio_driver.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+../Src/main.c:20:10: fatal error: stm32f401xx.h: No such file or directory
+   20 | #include "stm32f401xx.h"
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:50:13 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:50:13 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   1636	      0	   1568	   3204	    c84	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+14:51:08 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-size  gpio_entri.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1636	      0	   1568	   3204	    c84	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+13:40:44 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+13:40:45 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   1636	      0	   1568	   3204	    c84	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
