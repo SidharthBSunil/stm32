@@ -2114,3 +2114,311 @@ Finished building: default.size.stdout
  
 Finished building: gpio_entri.list
  
+14:29:49 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:29:50 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:222:9: warning: "EXTI" redefined
+  222 | #define EXTI       ((EXTI_RegDef_t *)(EXTI))
+      |         ^~~~
+In file included from ../Src/main.c:20:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:222:9: warning: "EXTI" redefined
+  222 | #define EXTI       ((EXTI_RegDef_t *)(EXTI))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:150:9: note: this is the location of the previous definition
+  150 | #define EXTI                    (APB2PERI_BASEADDRS + 0x3C00U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:150:9: note: this is the location of the previous definition
+  150 | #define EXTI                    (APB2PERI_BASEADDRS + 0x3C00U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:235:2: error: conflicting types for 'EXTI_RegDef_t'; have 'struct <anonymous>'
+  235 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:235:2: error: conflicting types for 'EXTI_RegDef_t'; have 'struct <anonymous>'
+  235 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:221:2: note: previous declaration of 'EXTI_RegDef_t' with type 'EXTI_RegDef_t'
+  221 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:221:2: note: previous declaration of 'EXTI_RegDef_t' with type 'EXTI_RegDef_t'
+  221 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:30:31 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:30:32 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:235:2: error: conflicting types for 'EXTI_RegDef_t'; have 'struct <anonymous>'
+  235 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:221:2: note: previous declaration of 'EXTI_RegDef_t' with type 'EXTI_RegDef_t'
+  221 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+In file included from ../Src/main.c:20:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:235:2: error: conflicting types for 'EXTI_RegDef_t'; have 'struct <anonymous>'
+  235 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:221:2: note: previous declaration of 'EXTI_RegDef_t' with type 'EXTI_RegDef_t'
+  221 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:30:36 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:30:36 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:222:9: warning: "EXTI" redefined
+  222 | #define EXTI       ((EXTI_RegDef_t *)(EXTI))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:150:9: note: this is the location of the previous definition
+  150 | #define EXTI                    (APB2PERI_BASEADDRS + 0x3C00U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:235:2: error: conflicting types for 'EXTI_RegDef_t'; have 'struct <anonymous>'
+  235 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:221:2: note: previous declaration of 'EXTI_RegDef_t' with type 'EXTI_RegDef_t'
+  221 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+In file included from ../Src/main.c:20:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:222:9: warning: "EXTI" redefined
+  222 | #define EXTI       ((EXTI_RegDef_t *)(EXTI))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:150:9: note: this is the location of the previous definition
+  150 | #define EXTI                    (APB2PERI_BASEADDRS + 0x3C00U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:235:2: error: conflicting types for 'EXTI_RegDef_t'; have 'struct <anonymous>'
+  235 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:221:2: note: previous declaration of 'EXTI_RegDef_t' with type 'EXTI_RegDef_t'
+  221 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:31:12 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:31:12 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+In file included from ../Src/main.c:20:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:222:9: warning: "EXTI" redefined
+  222 | #define EXTI       ((EXTI_RegDef_t *)(EXTI))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:150:9: note: this is the location of the previous definition
+  150 | #define EXTI                    (APB2PERI_BASEADDRS + 0x3C00U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:235:2: error: conflicting types for 'EXTI_RegDef_t'; have 'struct <anonymous>'
+  235 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:221:3: note: previous declaration of 'EXTI_RegDef_t' with type 'EXTI_RegDef_t'
+  221 | } EXTI_RegDef_t;
+      |   ^~~~~~~~~~~~~
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:222:9: warning: "EXTI" redefined
+  222 | #define EXTI       ((EXTI_RegDef_t *)(EXTI))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:150:9: note: this is the location of the previous definition
+  150 | #define EXTI                    (APB2PERI_BASEADDRS + 0x3C00U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:235:2: error: conflicting types for 'EXTI_RegDef_t'; have 'struct <anonymous>'
+  235 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:221:3: note: previous declaration of 'EXTI_RegDef_t' with type 'EXTI_RegDef_t'
+  221 | } EXTI_RegDef_t;
+      |   ^~~~~~~~~~~~~
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:36:52 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:36:53 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:235:2: error: conflicting types for 'EXTI_RegDef_t'; have 'struct <anonymous>'
+  235 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+In file included from ../Src/main.c:20:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:235:2: error: conflicting types for 'EXTI_RegDef_t'; have 'struct <anonymous>'
+  235 | }EXTI_RegDef_t;
+      |  ^~~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:221:3: note: previous declaration of 'EXTI_RegDef_t' with type 'EXTI_RegDef_t'
+  221 | } EXTI_RegDef_t;
+      |   ^~~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:221:3: note: previous declaration of 'EXTI_RegDef_t' with type 'EXTI_RegDef_t'
+  221 | } EXTI_RegDef_t;
+      |   ^~~~~~~~~~~~~
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:38:02 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:38:02 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   1636	      0	   1568	   3204	    c84	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+14:38:20 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:38:20 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   1636	      0	   1568	   3204	    c84	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+14:38:22 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:38:23 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-size  gpio_entri.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1636	      0	   1568	   3204	    c84	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+14:53:32 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:53:32 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c: In function 'GPIO_Init':
+../Drivers/src/stm32f401_gpio_driver.c:117:35: error: expected ';' before '}' token
+  117 |                         EXTI->RTSR
+      |                                   ^
+      |                                   ;
+  118 | 
+  119 |                 }
+      |                 ~                  
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+14:55:12 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+14:55:12 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   1808	      0	   1568	   3376	    d30	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+16:52:37 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+16:52:37 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   1828	      0	   1568	   3396	    d44	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 

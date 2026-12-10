@@ -147,7 +147,7 @@ typedef struct
 
 // SYSCFG, EXTI, TIMERS, SAI
 #define SYSCFG                  (APB2PERI_BASEADDRS + 0x3800U)
-#define EXTI                    (APB2PERI_BASEADDRS + 0x3C00U)
+#define EXTI_BASEADDRESS        	           (APB2PERI_BASEADDRS + 0x3C00U)
 #define TIMER9                  (APB2PERI_BASEADDRS + 0x4000U)
 #define TIMER10                 (APB2PERI_BASEADDRS + 0x4400U)
 #define TIMER11                 (APB2PERI_BASEADDRS + 0x4800U)
@@ -218,22 +218,19 @@ typedef struct
 	_vo_ uint32_t FTSR; //offset 0x00
 	_vo_ uint32_t SWIER; //offset 0x00
 	_vo_ uint32_t PR; //offset 0x00
-}EXTI_RegDef_t;
-#define RCC         ((EXTI_RegDef_t *)(EXTI))
+} EXTI_RegDef_t;
+#define EXTI       ((EXTI_RegDef_t *)(EXTI_BASEADDRESS))
 
 typedef struct
 {
 
 	_vo_ uint32_t MEMRMP; //offset 0X00
 	_vo_ uint32_t PMC; //offset 0x04
-	_vo_ uint32_t EXTICR1; //offset 0x08
-	_vo_ uint32_t EXTICR2; //offset 0x0C
-	_vo_ uint32_t EXTICR3; //offset 0x10
-	_vo_ uint32_t EXTICR4; //offset 0x14
+	_vo_ uint32_t EXTICR[4]; //offset 0x08
 	_vo_ uint32_t CMPCR; //offset 0x20
 	_vo_ uint32_t CFGR; //offset 0x2C
-}EXTI_RegDef_t;
-#define SYSCRG         ((EXTI_RegDef_t *)(SYSCFG))
+}SYSCRG_RegDef_t;
+#define SYSCRG_INTER         ((SYSCFG_RegDef_t *)(SYSCFG))
 
 #define SYSCRG_PCLK_EN() (RCC->APB2_ENR|=(1<<14))
 

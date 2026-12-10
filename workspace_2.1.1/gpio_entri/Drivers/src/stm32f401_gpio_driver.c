@@ -100,7 +100,29 @@ void GPIO_Init(GPIO_Handle_t *pGPIO_Handle)
 	}
 	else
 	{
+		if(pGPIO_Handle->GPIO_PinConfig.GPIO_PinMode== GPIO_MODE_IT_FT)
+		{
+			EXTI->FTSR |=(1<<pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber);
 
+			EXTI->RTSR &=~(1<<pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber);
+		}
+		else if(pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber==GPIO_MODE_IT_RT)
+		{
+			EXTI->RTSR|=(1<<pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber);
+
+			EXTI->FTSR &=~(1<<pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber);
+		}
+		else if(pGPIO_Handle->GPIO_PinConfig.GPIO_PinMode==GPIO_MODE_IT_RFT)
+		{
+			EXTI->RTSR|=(1<<pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber);
+
+			EXTI->FTSR|=(1<<pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber);
+
+		}
+		//2 config
+
+		//3  enabling exti
+		EXTI->IMR|=(1<<pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber);
 	}
 	//GPIO pin speed
 	temp=(pGPIO_Handle->GPIO_PinConfig.GPIO_PinSpeed<<(2*(pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber)));

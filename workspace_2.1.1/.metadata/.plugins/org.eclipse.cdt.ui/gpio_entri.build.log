@@ -1,6 +1,5 @@
-13:40:45 **** Incremental Build of configuration Debug for project gpio_entri ****
+16:52:37 **** Incremental Build of configuration Debug for project gpio_entri ****
 make -j12 all 
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
 arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
 arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 Finished building target: gpio_entri.elf
@@ -8,11 +7,11 @@ Finished building target: gpio_entri.elf
 arm-none-eabi-size  gpio_entri.elf 
 arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
    text	   data	    bss	    dec	    hex	filename
-   1636	      0	   1568	   3204	    c84	gpio_entri.elf
+   1828	      0	   1568	   3396	    d44	gpio_entri.elf
 Finished building: default.size.stdout
  
 Finished building: gpio_entri.list
  
 
-13:40:45 Build Finished. 0 errors, 0 warnings. (took 165ms)
+16:52:37 Build Finished. 0 errors, 0 warnings. (took 116ms)
 
