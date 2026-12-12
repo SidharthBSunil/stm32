@@ -119,7 +119,20 @@ void GPIO_Init(GPIO_Handle_t *pGPIO_Handle)
 			EXTI->FTSR|=(1<<pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber);
 
 		}
+		//ext 0-3
+		    //4-7
+			//8-11
+			//12-15
+		//index/4
+		//(shiftnumber%4)*4
 		//2 config
+		uint8_t temp1 =pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber/4;
+		uint8_t temp2=pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber%4;
+		uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+
+		SYSCRG_PCLK_EN();
+		SYSCRG_INTER->EXTICR[temp1]&=~(port<<(temp2*4));
+		SYSCRG_INTER->EXTICR[temp1]|=(port<<(temp2*4));
 
 		//3  enabling exti
 		EXTI->IMR|=(1<<pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber);
@@ -221,4 +234,38 @@ void GPIO_WriteToOutputPort(GPIO_RegDef_t *pGPIOx, uint8_t value)
 void GPIO_ToggleOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t GPIO_PinNumber)
 {
 	pGPIOx->ODR^=(1U<<GPIO_PinNumber);
+}
+
+void GPIO_IRQConfig(uint8_t IRQNumber, uint8_t IRQPriority, uint8_t EnOrDi)
+{
+	if(EnOrDi==ENABLE)
+	{
+		if(IRQNumber<=31)
+		{
+			//iser0 register
+		}
+		else if(IRQNumber>31&&IRQNumber<64)
+		{
+			//iser1 register
+		}
+		else if(IRQNumber>64&&IRQNumber<96)
+		{
+			//iser2 register
+		}
+	}
+	else
+	{
+		if(IRQNumber<=31)
+		{
+					//icer0 register
+		}
+		 else if(IRQNumber>31&&IRQNumber<64)
+		{
+					//icer1 register
+		 }
+		else if(IRQNumber>64&&IRQNumber<96)
+		{
+					//ic	er2 register
+		}
+	}
 }

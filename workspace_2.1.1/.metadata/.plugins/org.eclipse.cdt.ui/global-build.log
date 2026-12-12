@@ -2422,3 +2422,801 @@ Finished building: default.size.stdout
  
 Finished building: gpio_entri.list
  
+12:32:42 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+12:32:42 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c: In function 'GPIO_Init':
+../Drivers/src/stm32f401_gpio_driver.c:130:26: warning: unused variable 'temp2' [-Wunused-variable]
+  130 |                 uint16_t temp2=pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber%4;
+      |                          ^~~~~
+../Drivers/src/stm32f401_gpio_driver.c:129:26: warning: unused variable 'temp1' [-Wunused-variable]
+  129 |                 uint16_t temp1 =pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber/4;
+      |                          ^~~~~
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   1848	      0	   1568	   3416	    d58	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+12:51:18 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+12:51:18 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c: In function 'GPIO_Init':
+../Drivers/src/stm32f401_gpio_driver.c:131:72: error: macro "GPIO_BASEADDR_TO_CODE" passed 1 arguments, but takes just 0
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                                                                        ^
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:264:9: note: macro "GPIO_BASEADDR_TO_CODE" defined here
+  264 | #define GPIO_BASEADDR_TO_CODE()         (x==GPIOA)?0 :\
+      |         ^~~~~~~~~~~~~~~~~~~~~
+../Drivers/src/stm32f401_gpio_driver.c:131:30: error: 'GPIO_BASEADDR_TO_CODE' undeclared (first use in this function)
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                              ^~~~~~~~~~~~~~~~~~~~~
+../Drivers/src/stm32f401_gpio_driver.c:131:30: note: each undeclared identifier is reported only once for each function it appears in
+../Drivers/src/stm32f401_gpio_driver.c:131:25: warning: unused variable 'port' [-Wunused-variable]
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                         ^~~~
+../Drivers/src/stm32f401_gpio_driver.c:130:25: warning: unused variable 'temp2' [-Wunused-variable]
+  130 |                 uint8_t temp2=pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber%4;
+      |                         ^~~~~
+../Drivers/src/stm32f401_gpio_driver.c:129:25: warning: unused variable 'temp1' [-Wunused-variable]
+  129 |                 uint8_t temp1 =pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber/4;
+      |                         ^~~~~
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+12:51:31 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+12:51:32 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c: In function 'GPIO_Init':
+../Drivers/src/stm32f401_gpio_driver.c:131:72: error: macro "GPIO_BASEADDR_TO_CODE" passed 1 arguments, but takes just 0
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                                                                        ^
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:264:9: note: macro "GPIO_BASEADDR_TO_CODE" defined here
+  264 | #define GPIO_BASEADDR_TO_CODE()         (x==GPIOA)?0 :\
+      |         ^~~~~~~~~~~~~~~~~~~~~
+../Drivers/src/stm32f401_gpio_driver.c:131:30: error: 'GPIO_BASEADDR_TO_CODE' undeclared (first use in this function)
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                              ^~~~~~~~~~~~~~~~~~~~~
+../Drivers/src/stm32f401_gpio_driver.c:131:30: note: each undeclared identifier is reported only once for each function it appears in
+../Drivers/src/stm32f401_gpio_driver.c:131:25: warning: unused variable 'port' [-Wunused-variable]
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                         ^~~~
+../Drivers/src/stm32f401_gpio_driver.c:130:25: warning: unused variable 'temp2' [-Wunused-variable]
+  130 |                 uint8_t temp2=pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber%4;
+      |                         ^~~~~
+../Drivers/src/stm32f401_gpio_driver.c:129:25: warning: unused variable 'temp1' [-Wunused-variable]
+  129 |                 uint8_t temp1 =pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber/4;
+      |                         ^~~~~
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+12:53:24 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+12:53:24 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+../Drivers/src/stm32f401_gpio_driver.c: In function 'GPIO_Init':
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:271:85: error: expected ':' before ';' token
+  271 |                                                                         (x==GPIOH)?7;
+      |                                                                                     ^
+../Drivers/src/stm32f401_gpio_driver.c:131:30: note: in expansion of macro 'GPIO_BASEADDR_TO_CODE'
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                              ^~~~~~~~~~~~~~~~~~~~~
+../Drivers/src/stm32f401_gpio_driver.c:131:25: warning: unused variable 'port' [-Wunused-variable]
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                         ^~~~
+../Drivers/src/stm32f401_gpio_driver.c:130:25: warning: unused variable 'temp2' [-Wunused-variable]
+  130 |                 uint8_t temp2=pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber%4;
+      |                         ^~~~~
+../Drivers/src/stm32f401_gpio_driver.c:129:25: warning: unused variable 'temp1' [-Wunused-variable]
+  129 |                 uint8_t temp1 =pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber/4;
+      |                         ^~~~~
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+12:55:04 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+12:55:04 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c: In function 'GPIO_Init':
+../Drivers/src/stm32f401_gpio_driver.c:131:25: warning: unused variable 'port' [-Wunused-variable]
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                         ^~~~
+../Drivers/src/stm32f401_gpio_driver.c:130:25: warning: unused variable 'temp2' [-Wunused-variable]
+  130 |                 uint8_t temp2=pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber%4;
+      |                         ^~~~~
+../Drivers/src/stm32f401_gpio_driver.c:129:25: warning: unused variable 'temp1' [-Wunused-variable]
+  129 |                 uint8_t temp1 =pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber/4;
+      |                         ^~~~~
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   1996	      0	   1568	   3564	    dec	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+12:55:12 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+12:55:12 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+../Drivers/src/stm32f401_gpio_driver.c: In function 'GPIO_Init':
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:271:85: error: expected ':' before ';' token
+  271 |                                                                         (x==GPIOH)?7;
+      |                                                                                     ^
+../Drivers/src/stm32f401_gpio_driver.c:131:30: note: in expansion of macro 'GPIO_BASEADDR_TO_CODE'
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                              ^~~~~~~~~~~~~~~~~~~~~
+../Drivers/src/stm32f401_gpio_driver.c:131:25: warning: unused variable 'port' [-Wunused-variable]
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                         ^~~~
+../Drivers/src/stm32f401_gpio_driver.c:130:25: warning: unused variable 'temp2' [-Wunused-variable]
+  130 |                 uint8_t temp2=pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber%4;
+      |                         ^~~~~
+../Drivers/src/stm32f401_gpio_driver.c:129:25: warning: unused variable 'temp1' [-Wunused-variable]
+  129 |                 uint8_t temp1 =pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber/4;
+      |                         ^~~~~
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+12:55:18 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+12:55:18 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c: In function 'GPIO_Init':
+../Drivers/src/stm32f401_gpio_driver.c:131:25: warning: unused variable 'port' [-Wunused-variable]
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                         ^~~~
+../Drivers/src/stm32f401_gpio_driver.c:130:25: warning: unused variable 'temp2' [-Wunused-variable]
+  130 |                 uint8_t temp2=pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber%4;
+      |                         ^~~~~
+../Drivers/src/stm32f401_gpio_driver.c:129:25: warning: unused variable 'temp1' [-Wunused-variable]
+  129 |                 uint8_t temp1 =pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber/4;
+      |                         ^~~~~
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   1996	      0	   1568	   3564	    dec	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+12:57:14 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+12:57:15 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c: In function 'GPIO_Init':
+../Drivers/src/stm32f401_gpio_driver.c:134:32: error: expected identifier or '(' before '.' token
+  134 |                 SYSCRG_RegDef_t.
+      |                                ^
+../Drivers/src/stm32f401_gpio_driver.c:131:25: warning: unused variable 'port' [-Wunused-variable]
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                         ^~~~
+../Drivers/src/stm32f401_gpio_driver.c:130:25: warning: unused variable 'temp2' [-Wunused-variable]
+  130 |                 uint8_t temp2=pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber%4;
+      |                         ^~~~~
+../Drivers/src/stm32f401_gpio_driver.c:129:25: warning: unused variable 'temp1' [-Wunused-variable]
+  129 |                 uint8_t temp1 =pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber/4;
+      |                         ^~~~~
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+13:00:47 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+13:00:47 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c: In function 'GPIO_Init':
+../Drivers/src/stm32f401_gpio_driver.c:135:32: error: expected identifier or '(' before '.' token
+  135 |                 SYSCRG_RegDef_t.
+      |                                ^
+../Drivers/src/stm32f401_gpio_driver.c:131:25: warning: unused variable 'port' [-Wunused-variable]
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                         ^~~~
+../Drivers/src/stm32f401_gpio_driver.c:130:25: warning: unused variable 'temp2' [-Wunused-variable]
+  130 |                 uint8_t temp2=pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber%4;
+      |                         ^~~~~
+../Drivers/src/stm32f401_gpio_driver.c:129:25: warning: unused variable 'temp1' [-Wunused-variable]
+  129 |                 uint8_t temp1 =pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber/4;
+      |                         ^~~~~
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+13:01:04 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+13:01:04 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c: In function 'GPIO_Init':
+../Drivers/src/stm32f401_gpio_driver.c:131:25: warning: unused variable 'port' [-Wunused-variable]
+  131 |                 uint8_t port=GPIO_BASEADDR_TO_CODE(pGPIO_Handle->pGPIOx);
+      |                         ^~~~
+../Drivers/src/stm32f401_gpio_driver.c:130:25: warning: unused variable 'temp2' [-Wunused-variable]
+  130 |                 uint8_t temp2=pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber%4;
+      |                         ^~~~~
+../Drivers/src/stm32f401_gpio_driver.c:129:25: warning: unused variable 'temp1' [-Wunused-variable]
+  129 |                 uint8_t temp1 =pGPIO_Handle->GPIO_PinConfig.GPIO_PinNumber/4;
+      |                         ^~~~~
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   2016	      0	   1568	   3584	    e00	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+13:02:47 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+13:02:47 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   2040	      0	   1568	   3608	    e18	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+16:30:38 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+16:30:38 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c: In function 'GPIO_IRQConfig':
+../Drivers/src/stm32f401_gpio_driver.c:256:17: error: expected expression before ')' token
+  256 |         else if()
+      |                 ^
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+20:48:32 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+20:48:33 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+../Drivers/src/stm32f401_gpio_driver.c: In function 'GPIO_IRQConfig':
+../Drivers/src/stm32f401_gpio_driver.c:256:17: error: expected expression before ')' token
+  256 |         else if()
+      |                 ^
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+20:51:09 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+20:51:09 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   2088	      0	   1568	   3656	    e48	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+15:19:22 **** Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+15:19:22 **** Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:165:18: error: type defaults to 'int' in declaration of 'CR1' [-Wimplicit-int]
+  165 |         volatile CR1;
+      |                  ^~~
+In file included from ../Src/main.c:20:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:165:18: error: type defaults to 'int' in declaration of 'CR1' [-Wimplicit-int]
+  165 |         volatile CR1;
+      |                  ^~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:166:18: error: type defaults to 'int' in declaration of 'CR2' [-Wimplicit-int]
+  166 |         volatile CR2;
+      |                  ^~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:166:18: error: type defaults to 'int' in declaration of 'CR2' [-Wimplicit-int]
+  166 |         volatile CR2;
+      |                  ^~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:167:18: error: type defaults to 'int' in declaration of 'SR' [-Wimplicit-int]
+  167 |         volatile SR;
+      |                  ^~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:167:18: error: type defaults to 'int' in declaration of 'SR' [-Wimplicit-int]
+  167 |         volatile SR;
+      |                  ^~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:168:18: error: type defaults to 'int' in declaration of 'DR' [-Wimplicit-int]
+  168 |         volatile DR;
+      |                  ^~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:168:18: error: type defaults to 'int' in declaration of 'DR' [-Wimplicit-int]
+  168 |         volatile DR;
+      |                  ^~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:169:18: error: type defaults to 'int' in declaration of 'CRCPR' [-Wimplicit-int]
+  169 |         volatile CRCPR;
+      |                  ^~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:169:18: error: type defaults to 'int' in declaration of 'CRCPR' [-Wimplicit-int]
+  169 |         volatile CRCPR;
+      |                  ^~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:170:18: error: type defaults to 'int' in declaration of 'RXCRCR' [-Wimplicit-int]
+  170 |         volatile RXCRCR;
+      |                  ^~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:170:18: error: type defaults to 'int' in declaration of 'RXCRCR' [-Wimplicit-int]
+  170 |         volatile RXCRCR;
+      |                  ^~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:171:18: error: type defaults to 'int' in declaration of 'TXCRCR' [-Wimplicit-int]
+  171 |         volatile TXCRCR;
+      |                  ^~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:171:18: error: type defaults to 'int' in declaration of 'TXCRCR' [-Wimplicit-int]
+  171 |         volatile TXCRCR;
+      |                  ^~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:172:18: error: type defaults to 'int' in declaration of 'I2SCFGR' [-Wimplicit-int]
+  172 |         volatile I2SCFGR;
+      |                  ^~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:172:18: error: type defaults to 'int' in declaration of 'I2SCFGR' [-Wimplicit-int]
+  172 |         volatile I2SCFGR;
+      |                  ^~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:173:18: error: type defaults to 'int' in declaration of 'I2SPR' [-Wimplicit-int]
+  173 |         volatile I2SPR;
+      |                  ^~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:173:18: error: type defaults to 'int' in declaration of 'I2SPR' [-Wimplicit-int]
+  173 |         volatile I2SPR;
+      |                  ^~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:176:9: warning: "SPI1" redefined
+  176 | #define SPI1  ((SPI_REGDEF_t*)(SPI1))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:176:9: warning: "SPI1" redefined
+  176 | #define SPI1  ((SPI_REGDEF_t*)(SPI1))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:145:9: note: this is the location of the previous definition
+  145 | #define SPI1                    (APB2PERI_BASEADDRS + 0x3000U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:145:9: note: this is the location of the previous definition
+  145 | #define SPI1                    (APB2PERI_BASEADDRS + 0x3000U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:179:9: warning: "SPI4" redefined
+  179 | #define SPI4  ((SPI_REGDEF_t*)(SPI4))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:179:9: warning: "SPI4" redefined
+  179 | #define SPI4  ((SPI_REGDEF_t*)(SPI4))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:146:9: note: this is the location of the previous definition
+  146 | #define SPI4                    (APB2PERI_BASEADDRS + 0x3400U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:146:9: note: this is the location of the previous definition
+  146 | #define SPI4                    (APB2PERI_BASEADDRS + 0x3400U)
+      |         ^~~~
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Drivers/src/subdir.mk:19: Drivers/src/stm32f401_gpio_driver.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+15:21:03 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+15:21:03 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:176:9: warning: "SPI1" redefined
+  176 | #define SPI1  ((SPI_REGDEF_t*)(SPI1))
+      |         ^~~~
+In file included from ../Src/main.c:20:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:176:9: warning: "SPI1" redefined
+  176 | #define SPI1  ((SPI_REGDEF_t*)(SPI1))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:145:9: note: this is the location of the previous definition
+  145 | #define SPI1                    (APB2PERI_BASEADDRS + 0x3000U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:145:9: note: this is the location of the previous definition
+  145 | #define SPI1                    (APB2PERI_BASEADDRS + 0x3000U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:179:9: warning: "SPI4" redefined
+  179 | #define SPI4  ((SPI_REGDEF_t*)(SPI4))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:179:9: warning: "SPI4" redefined
+  179 | #define SPI4  ((SPI_REGDEF_t*)(SPI4))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:146:9: note: this is the location of the previous definition
+  146 | #define SPI4                    (APB2PERI_BASEADDRS + 0x3400U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:146:9: note: this is the location of the previous definition
+  146 | #define SPI4                    (APB2PERI_BASEADDRS + 0x3400U)
+      |         ^~~~
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   2088	      0	   1568	   3656	    e48	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+15:23:16 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+15:23:16 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:176:9: warning: "SPI1" redefined
+  176 | #define SPI1  ((SPI_REGDEF_t*)(SPI1))
+      |         ^~~~
+In file included from ../Src/main.c:20:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:176:9: warning: "SPI1" redefined
+  176 | #define SPI1  ((SPI_REGDEF_t*)(SPI1))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:145:9: note: this is the location of the previous definition
+  145 | #define SPI1                    (APB2PERI_BASEADDRS + 0x3000U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:145:9: note: this is the location of the previous definition
+  145 | #define SPI1                    (APB2PERI_BASEADDRS + 0x3000U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:179:9: warning: "SPI4" redefined
+  179 | #define SPI4  ((SPI_REGDEF_t*)(SPI4))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:179:9: warning: "SPI4" redefined
+  179 | #define SPI4  ((SPI_REGDEF_t*)(SPI4))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:146:9: note: this is the location of the previous definition
+  146 | #define SPI4                    (APB2PERI_BASEADDRS + 0x3400U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:146:9: note: this is the location of the previous definition
+  146 | #define SPI4                    (APB2PERI_BASEADDRS + 0x3400U)
+      |         ^~~~
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   2088	      0	   1568	   3656	    e48	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+15:24:38 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+15:24:38 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+In file included from ../Src/main.c:20:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:176:9: warning: "SPI1" redefined
+  176 | #define SPI1  ((SPI_REGDEF_t*)(SPI1))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:145:9: note: this is the location of the previous definition
+  145 | #define SPI1                    (APB2PERI_BASEADDRS + 0x3000U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:179:9: warning: "SPI4" redefined
+  179 | #define SPI4  ((SPI_REGDEF_t*)(SPI4))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:146:9: note: this is the location of the previous definition
+  146 | #define SPI4                    (APB2PERI_BASEADDRS + 0x3400U)
+      |         ^~~~
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:176:9: warning: "SPI1" redefined
+  176 | #define SPI1  ((SPI_REGDEF_t*)(SPI1))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:145:9: note: this is the location of the previous definition
+  145 | #define SPI1                    (APB2PERI_BASEADDRS + 0x3000U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:179:9: warning: "SPI4" redefined
+  179 | #define SPI4  ((SPI_REGDEF_t*)(SPI4))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:146:9: note: this is the location of the previous definition
+  146 | #define SPI4                    (APB2PERI_BASEADDRS + 0x3400U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:265:9: warning: "SPI1_PCLK_EN" redefined
+  265 | #define SPI1_PCLK_EN()         (RCC->APB2_ENR &= ~(1U << 12))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:259:9: note: this is the location of the previous definition
+  259 | #define SPI1_PCLK_EN()         (RCC->APB2_ENR |= (1U << 12))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:266:9: warning: "SPI2_PCLK_EN" redefined
+  266 | #define SPI2_PCLK_EN()         (RCC->APB1_ENR &= ~(1U << 14))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:265:9: warning: "SPI1_PCLK_EN" redefined
+  265 | #define SPI1_PCLK_EN()         (RCC->APB2_ENR &= ~(1U << 12))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:260:9: note: this is the location of the previous definition
+  260 | #define SPI2_PCLK_EN()         (RCC->APB1_ENR |= (1U << 14))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:259:9: note: this is the location of the previous definition
+  259 | #define SPI1_PCLK_EN()         (RCC->APB2_ENR |= (1U << 12))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:267:9: warning: "SPI3_PCLK_EN" redefined
+  267 | #define SPI3_PCLK_EN()         (RCC->APB1_ENR &= ~(1U << 15))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:266:9: warning: "SPI2_PCLK_EN" redefined
+  266 | #define SPI2_PCLK_EN()         (RCC->APB1_ENR &= ~(1U << 14))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:261:9: note: this is the location of the previous definition
+  261 | #define SPI3_PCLK_EN()         (RCC->APB1_ENR |= (1U << 15))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:260:9: note: this is the location of the previous definition
+  260 | #define SPI2_PCLK_EN()         (RCC->APB1_ENR |= (1U << 14))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:268:9: warning: "SPI4_PCLK_EN" redefined
+  268 | #define SPI4_PCLK_EN()         (RCC->APB2_ENR &= ~(1U << 13))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:267:9: warning: "SPI3_PCLK_EN" redefined
+  267 | #define SPI3_PCLK_EN()         (RCC->APB1_ENR &= ~(1U << 15))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:262:9: note: this is the location of the previous definition
+  262 | #define SPI4_PCLK_EN()         (RCC->APB2_ENR |= (1U << 13))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:261:9: note: this is the location of the previous definition
+  261 | #define SPI3_PCLK_EN()         (RCC->APB1_ENR |= (1U << 15))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:268:9: warning: "SPI4_PCLK_EN" redefined
+  268 | #define SPI4_PCLK_EN()         (RCC->APB2_ENR &= ~(1U << 13))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:262:9: note: this is the location of the previous definition
+  262 | #define SPI4_PCLK_EN()         (RCC->APB2_ENR |= (1U << 13))
+      |         ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   2088	      0	   1568	   3656	    e48	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+15:25:15 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+15:25:15 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:176:9: warning: "SPI1" redefined
+  176 | #define SPI1  ((SPI_REGDEF_t*)(SPI1))
+      |         ^~~~
+In file included from ../Src/main.c:20:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:176:9: warning: "SPI1" redefined
+  176 | #define SPI1  ((SPI_REGDEF_t*)(SPI1))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:145:9: note: this is the location of the previous definition
+  145 | #define SPI1                    (APB2PERI_BASEADDRS + 0x3000U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:145:9: note: this is the location of the previous definition
+  145 | #define SPI1                    (APB2PERI_BASEADDRS + 0x3000U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:179:9: warning: "SPI4" redefined
+  179 | #define SPI4  ((SPI_REGDEF_t*)(SPI4))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:179:9: warning: "SPI4" redefined
+  179 | #define SPI4  ((SPI_REGDEF_t*)(SPI4))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:146:9: note: this is the location of the previous definition
+  146 | #define SPI4                    (APB2PERI_BASEADDRS + 0x3400U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:146:9: note: this is the location of the previous definition
+  146 | #define SPI4                    (APB2PERI_BASEADDRS + 0x3400U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:267:9: warning: "SPI3_PCLK_EN" redefined
+  267 | #define SPI3_PCLK_EN()         (RCC->APB1_ENR &= ~(1U << 15))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:261:9: note: this is the location of the previous definition
+  261 | #define SPI3_PCLK_EN()         (RCC->APB1_ENR |= (1U << 15))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:267:9: warning: "SPI3_PCLK_EN" redefined
+  267 | #define SPI3_PCLK_EN()         (RCC->APB1_ENR &= ~(1U << 15))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:268:9: warning: "SPI4_PCLK_EN" redefined
+  268 | #define SPI4_PCLK_EN()         (RCC->APB2_ENR &= ~(1U << 13))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:261:9: note: this is the location of the previous definition
+  261 | #define SPI3_PCLK_EN()         (RCC->APB1_ENR |= (1U << 15))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:262:9: note: this is the location of the previous definition
+  262 | #define SPI4_PCLK_EN()         (RCC->APB2_ENR |= (1U << 13))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:268:9: warning: "SPI4_PCLK_EN" redefined
+  268 | #define SPI4_PCLK_EN()         (RCC->APB2_ENR &= ~(1U << 13))
+      |         ^~~~~~~~~~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:262:9: note: this is the location of the previous definition
+  262 | #define SPI4_PCLK_EN()         (RCC->APB2_ENR |= (1U << 13))
+      |         ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   2088	      0	   1568	   3656	    e48	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 
+15:25:22 **** Incremental Build of configuration Debug for project gpio_driver ****
+make -j12 all 
+arm-none-eabi-size  gpio_driver.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1684	      0	   1568	   3252	    cb4	gpio_driver.elf
+Finished building: default.size.stdout
+ 
+15:25:22 **** Incremental Build of configuration Debug for project gpio_entri ****
+make -j12 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401_gpio_driver.d" -MT"Drivers/src/stm32f401_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401_gpio_driver.o"
+In file included from ../Src/main.c:20:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:176:9: warning: "SPI1" redefined
+  176 | #define SPI1  ((SPI_REGDEF_t*)(SPI1))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:145:9: note: this is the location of the previous definition
+  145 | #define SPI1                    (APB2PERI_BASEADDRS + 0x3000U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:179:9: warning: "SPI4" redefined
+  179 | #define SPI4  ((SPI_REGDEF_t*)(SPI4))
+      |         ^~~~
+In file included from /home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401_gpio_driver.h:11,
+                 from ../Drivers/src/stm32f401_gpio_driver.c:8:
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:176:9: warning: "SPI1" redefined
+  176 | #define SPI1  ((SPI_REGDEF_t*)(SPI1))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:146:9: note: this is the location of the previous definition
+  146 | #define SPI4                    (APB2PERI_BASEADDRS + 0x3400U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:145:9: note: this is the location of the previous definition
+  145 | #define SPI1                    (APB2PERI_BASEADDRS + 0x3000U)
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:179:9: warning: "SPI4" redefined
+  179 | #define SPI4  ((SPI_REGDEF_t*)(SPI4))
+      |         ^~~~
+/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc/stm32f401xx.h:146:9: note: this is the location of the previous definition
+  146 | #define SPI4                    (APB2PERI_BASEADDRS + 0x3400U)
+      |         ^~~~
+arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: gpio_entri.elf
+ 
+arm-none-eabi-size  gpio_entri.elf 
+arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
+   text	   data	    bss	    dec	    hex	filename
+   2088	      0	   1568	   3656	    e48	gpio_entri.elf
+Finished building: default.size.stdout
+ 
+Finished building: gpio_entri.list
+ 

@@ -3,6 +3,11 @@
 	<item key="hasShownOverlayPopupBefore" value="true"/>
 	<item key="replaceBarOpen" value="false"/>
 	<list key="searchhistory">
+		<item value="spi"/>
+		<item value="spi3"/>
+		<item value="spi2"/>
+		<item value="GPIOH"/>
+		<item value="GPIOA"/>
 		<item value="EXTI"/>
 		<item value="APB2"/>
 	</list>

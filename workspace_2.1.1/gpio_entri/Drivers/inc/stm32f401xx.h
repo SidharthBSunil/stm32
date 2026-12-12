@@ -154,12 +154,32 @@ typedef struct
 #define SAI1                    (APB2PERI_BASEADDRS + 0x5800U)
 #define SAI2                    (APB2PERI_BASEADDRS + 0x5C00U)
 
+/*
+ * SPI
+ */
 
 
+
+
+typedef struct{
+	volatile uint32_t CR1;
+	volatile  uint32_t CR2;
+	volatile uint32_t SR;
+	volatile uint32_t DR;
+	volatile uint32_t CRCPR;
+	volatile uint32_t RXCRCR;
+	volatile uint32_t TXCRCR;
+	volatile uint32_t I2SCFGR;
+	volatile uint32_t I2SPR;
+}SPI_REGDEF_t;
+
+#define SPI1  ((SPI_REGDEF_t*)(SPI1))
+#define SPI2  ((SPI_REGDEF_t*)(SPI_I2S_2))
+#define SPI3  ((SPI_REGDEF_t*)(SPI_I2S_3))
+#define SPI4  ((SPI_REGDEF_t*)(SPI4))
 /*
  * AHB2 PERIPHERALS
  */
-#define USB_OTG_FS              (AHB2PERI_BASEADDRS + 0x0000U)
 #define DCMI                    (AHB2PERI_BASEADDRS + 0x50000U)
 
 /*
@@ -230,10 +250,22 @@ typedef struct
 	_vo_ uint32_t CMPCR; //offset 0x20
 	_vo_ uint32_t CFGR; //offset 0x2C
 }SYSCRG_RegDef_t;
-#define SYSCRG_INTER         ((SYSCFG_RegDef_t *)(SYSCFG))
+#define SYSCRG_INTER         ((SYSCRG_RegDef_t *)(SYSCFG))
 
 #define SYSCRG_PCLK_EN() (RCC->APB2_ENR|=(1<<14))
+/*
+ * spi clk enable
+ */
+#define SPI1_PCLK_EN()         (RCC->APB2_ENR |= (1U << 12))
+#define SPI2_PCLK_EN()         (RCC->APB1_ENR |= (1U << 14))
+#define SPI3_PCLK_EN()         (RCC->APB1_ENR |= (1U << 15))
+#define SPI4_PCLK_EN()         (RCC->APB2_ENR |= (1U << 13))
 
+
+#define SPI1_PCLK_DI()         (RCC->APB2_ENR &= ~(1U << 12))
+#define SPI2_PCLK_DI()         (RCC->APB1_ENR &= ~(1U << 14))
+#define SPI3_PCLK_DI()         (RCC->APB1_ENR &= ~(1U << 15))
+#define SPI4_PCLK_DI()         (RCC->APB2_ENR &= ~(1U << 13))
 /*
  * GPIO CLOCK ENABLE MACROS
  */
@@ -258,7 +290,27 @@ typedef struct
 #define GPIOF_PCLK_DI()         (RCC->AHB1_ENR &= ~(1U << 5))
 #define GPIOG_PCLK_DI()         (RCC->AHB1_ENR &= ~(1U << 6))
 #define GPIOH_PCLK_DI()         (RCC->AHB1_ENR &= ~(1U << 7))
-
+/*
+ * GPIO_BASEADDR_TO_CODE
+ */
+#define GPIO_BASEADDR_TO_CODE(x)	(x==GPIOA)?0 :\
+									(x==GPIOB)?1 :\
+									(x==GPIOC)?2 :\
+									(x==GPIOD)?3 :\
+									(x==GPIOE)?4 :\
+									(x==GPIOF)?5 :\
+									(x==GPIOG)?6 :\
+									(x==GPIOH)?7:0;
+/*
+ *
+ */
+#define IRQ_NO_EXTI0  6
+#define IRQ_NO_EXTI1  7
+#define IRQ_NO_EXTI2  8
+#define IRQ_NO_EXTI3  9
+#define IRQ_NO_EXTI4  10
+#define IRQ_NO_EXTI9_5  23
+#define IRQ_NO_EXTI015_10  40
 /*
  * GPIO PERIPHERAL RESET MACROS
  */
