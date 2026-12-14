@@ -55,14 +55,18 @@ void SPI_Init(SPI_Handle_t *pSPI_Handle)
 		    //2. BUS CONFIGURATION: Full-Duplex, Half-Duplex
 		    if (pSPI_Handle->SPI_Config.SPI_Bus_config == SPI_BUS_CONFIG_FD)
 		    {
-		        //tempReg &= ~(1<<SPI_bi);
+		        tempReg &= ~(1<<SPI_CR1_BIDIMODE);
 		    }
 		    else if (pSPI_Handle->SPI_Config.SPI_Bus_config == SPI_BUS_CONFIG_HD)
 		    {
+		    	tempReg |= (1<<SPI_CR1_BIDIMODE);
+		    	//tempReg &= ~(1<<SPI_CR1_RXONLY);
 
 		    }
 		    else if(pSPI_Handle->SPI_Config.SPI_Bus_config == SPI_BUS_CONFIG_SIMPLEX_RXONLY)
 		    {
+		    	tempReg &=~(1<<SPI_CR1_BIDIOE);
+		    	tempReg |= (1<<SPI_CR1_BIDIMODE);
 
 		    }
 		    /*
