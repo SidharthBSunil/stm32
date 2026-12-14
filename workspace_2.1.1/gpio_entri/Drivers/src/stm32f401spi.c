@@ -2,7 +2,7 @@
 
 void SPI_PeriClockControl(SPI_REGDEF_t *pSPIx, uint8_t EnOrDi)
 {
-	if(EnOrDi==1)
+	if(EnOrDi==ENABLE)
 		{
 			if(pSPIx==SPI_1)
 			{
@@ -30,18 +30,19 @@ void SPI_PeriClockControl(SPI_REGDEF_t *pSPIx, uint8_t EnOrDi)
 			}
 			else if(pSPIx==SPI_2)
 			{
-				SPI1_PCLK_DI();
+				SPI2_PCLK_DI();
 			}
 			else if(pSPIx==SPI_3)
 			{
-				SPI1_PCLK_DI();
+				SPI3_PCLK_DI();
 			}
 			else if(pSPIx==SPI_4)
 			{
-				SPI1_PCLK_DI();
+				SPI4_PCLK_DI();
 			}
 
 		}
+}
 void SPI_Init(SPI_Handle_t *pSPI_Handle)
 	{
 			SPI_PeriClockControl(pSPI_Handle->pSPIx, ENABLE);
@@ -111,6 +112,32 @@ void SPI_DeInit(SPI_REGDEF_t *pSPIx)
 	}
 uint8_t SPI_Flag_Status(SPI_REGDEF_t *pSPIx,uint32_t FlagName)
 {
+	if(pSPIx->SR& FlagName)
+	{
+		return FLAG_SET;
+	}
+	else
+	{
+		return FLAG_RESET;
+	}
+}
+void SPI_SendData(SPI_REGDEF_t *pSPIx, uint8_t *pTxBuffer, uint32_t Len)
+{
+	if(pSPIx->CR1 & (1U<<SPI_CR1_DFF))
+	{
+		//16 BIT DATA FOrmat
+		pSPIx->DR=*((uint16_t*)pTxBuffer);
+		Len--;
+		Len--;
+		pTxBuffer++;
+	}
+	else
+	{
+		//8 bit data format
+		pSPIx->DR=*(pTxBuffer);
+		Len--;
+		pTxBuffer++;
 
+	}
 }
-}
+

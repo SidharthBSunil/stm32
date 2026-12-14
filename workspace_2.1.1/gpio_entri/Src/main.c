@@ -27,23 +27,92 @@ void delay()
 
 	}
 }
+void GPIO_init()
+{
+		GPIO_Handle_t GPIOLed;
+		GPIOLed.pGPIOx=GPIOA;
+
+		GPIOLed.GPIO_PinConfig.GPIO_PinNumber=GPIO_PIN_NO_5;
+		GPIOLed.GPIO_PinConfig.GPIO_PinMode=GPIO_MODE_OUT;
+		GPIOLed.GPIO_PinConfig.GPIO_PinSpeed=GPIO_OUTPUT_LOW_SPEED;
+		GPIOLed.GPIO_PinConfig.GPIO_PinOPType=GPIO_OUTPUT_PUSHPULL;
+		GPIOLed.GPIO_PinConfig.GPIO_PUPD=GPIO_PUDR_N_PUDR;
+		GPIO_Init(&GPIOLed);
+}
+void spi2_init()
+{
+	SPI_Handle_t spi2handle;
+	spi2handle.pSPIx=SPI_2;
+
+	spi2handle.SPI_Config.SPI_Bus_config=SPI_BUS_CONFIG_FD;
+	spi2handle.SPI_Config.SPI_CPHA=SPI_CPHA_LOW;
+	spi2handle.SPI_Config.SPI_CPOL=SPI_CPOL_LOW;
+	spi2handle.SPI_Config.SPI_DFF=SPI_DFF_8BIT;
+	spi2handle.SPI_Config.SPI_Device_Mode=SPI_Master_Mode;
+	spi2handle.SPI_Config.SPI_SSM=SSM_EN;
+	spi2handle.SPI_Config.SPI_SclkSpeed=SPI_SCLK_SPEED_DIV8;
+	SPI_Init(&spi2handle);
+
+}
+void spi_gpio()
+{
+	GPIO_Handle_t GPIO_SPI_Pins;
+
+	GPIO_SPI_Pins.pGPIOx=GPIOB;
+
+	//GPIOPins.GPIO_PinConfig.GPIO_PinNumber=GPIO_PIN_NO_5;
+	GPIO_SPI_Pins.GPIO_PinConfig.GPIO_PinMode=GPIO_MODE_ALT;
+	GPIO_SPI_Pins.GPIO_PinConfig.GPIO_PinAlternate=GPIO_ALT_FUN5;
+	GPIO_SPI_Pins.GPIO_PinConfig.GPIO_PinSpeed=GPIO_OUTPUT_FAST_SPEED;
+	GPIO_SPI_Pins.GPIO_PinConfig.GPIO_PinOPType=GPIO_PUDR_PD;
+	GPIO_SPI_Pins.GPIO_PinConfig.GPIO_PUPD=GPIO_PUDR_N_PUDR;
+
+	//SCK
+	GPIO_SPI_Pins.GPIO_PinConfig.GPIO_PinNumber=GPIO_PIN_NO_13;
+	GPIO_Init(&GPIO_SPI_Pins);
+	//MISO
+	GPIO_SPI_Pins.GPIO_PinConfig.GPIO_PinNumber=GPIO_PIN_NO_14;
+	GPIO_Init(&GPIO_SPI_Pins);
+	//MOSI
+	GPIO_SPI_Pins.GPIO_PinConfig.GPIO_PinNumber=GPIO_PIN_NO_15;
+	GPIO_Init(&GPIO_SPI_Pins);
+
+}
 int main()
 {
-	GPIO_Handle_t GPIOLed;
-	GPIOLed.pGPIOx=GPIOA;
-
-	GPIOLed.GPIO_PinConfig.GPIO_PinNumber=GPIO_PIN_NO_5;
-	GPIOLed.GPIO_PinConfig.GPIO_PinMode=GPIO_MODE_OUT;
-	GPIOLed.GPIO_PinConfig.GPIO_PinSpeed=GPIO_OUTPUT_LOW_SPEED;
-	GPIOLed.GPIO_PinConfig.GPIO_PinOPType=GPIO_OUTPUT_PUSHPULL;
-	GPIOLed.GPIO_PinConfig.GPIO_PUPD=GPIO_PUDR_N_PUDR;
-	GPIO_Init(&GPIOLed);
-	while(1)
-	{
-		GPIO_ToggleOutputPin(GPIOA, GPIO_PIN_NO_5);
-		delay();
-	}
+	GPIO_init();
+	spi2_init();
+	spi_gpio();
 	SPI_Handle_t spi13;
 	SPI_Init(&spi13);
+
+	uint8_t tx=0x55;
+	uint8_t rx=0x00;
+
+	SPI_PeriClockControl(SPI_2,ENABLE);
+
+	SPI_SendData(SPI_2,&tx, 1);
+
+	while(!(SPI_2->SR&SPI_RXNE_FLAG));//confusion
+	rx=(uint8_t)SPI_2->DR;
+
+	while(SPI_2->SR&SPI_BSY_FLAG);
+	SPI_PeriClockControl(SPI_2,DISABLE);
+
+	if(rx==tx)
+	{
+		for(uint8_t i=0;i<10;++i)
+		{
+			GPIO_WriteToOutputPin(GPIOA, GPIO_PIN_NO_5, ENABLE);
+			delay();
+			GPIO_WriteToOutputPin(GPIOA, GPIO_PIN_NO_5, DISABLE);
+			delay();
+		}
+	}
+
+	while(1);
+
+
+
 
 }

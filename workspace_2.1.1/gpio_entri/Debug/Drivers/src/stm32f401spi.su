@@ -1,1 +1,5 @@
-../Drivers/src/stm32f401spi.c:3:6:SPI_PeriClockControl	24	static
+../Drivers/src/stm32f401spi.c:3:6:SPI_PeriClockControl	16	static
+../Drivers/src/stm32f401spi.c:46:6:SPI_Init	24	static
+../Drivers/src/stm32f401spi.c:93:6:SPI_DeInit	16	static
+../Drivers/src/stm32f401spi.c:113:9:SPI_Flag_Status	16	static
+../Drivers/src/stm32f401spi.c:124:6:SPI_SendData	24	static

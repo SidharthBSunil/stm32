@@ -1,1 +1,5 @@
 ../Drivers/src/stm32f401spi.c:3:6:SPI_PeriClockControl	10
+../Drivers/src/stm32f401spi.c:46:6:SPI_Init	3
+../Drivers/src/stm32f401spi.c:93:6:SPI_DeInit	5
+../Drivers/src/stm32f401spi.c:113:9:SPI_Flag_Status	2
+../Drivers/src/stm32f401spi.c:124:6:SPI_SendData	2

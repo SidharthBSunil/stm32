@@ -1,32 +1,17 @@
-11:02:07 **** Incremental Build of configuration Debug for project gpio_entri ****
+15:49:26 **** Incremental Build of configuration Debug for project gpio_entri ****
 make -j12 all 
 arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-arm-none-eabi-gcc "../Drivers/src/stm32f401spi.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/Drivers/inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401spi.d" -MT"Drivers/src/stm32f401spi.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401spi.o"
-../Drivers/src/stm32f401spi.c: In function 'SPI_Flag_Status':
-../Drivers/src/stm32f401spi.c:115:1: warning: no return statement in function returning non-void [-Wreturn-type]
-  115 | }
-      | ^
-../Drivers/src/stm32f401spi.c: At top level:
-../Drivers/src/stm32f401spi.c:112:9: warning: 'SPI_Flag_Status' defined but not used [-Wunused-function]
-  112 | uint8_t SPI_Flag_Status(SPI_REGDEF_t *pSPIx,uint32_t FlagName)
-      |         ^~~~~~~~~~~~~~~
-../Drivers/src/stm32f401spi.c:92:6: warning: 'SPI_DeInit' defined but not used [-Wunused-function]
-   92 | void SPI_DeInit(SPI_REGDEF_t *pSPIx)
-      |      ^~~~~~~~~~
-../Drivers/src/stm32f401spi.c:45:6: warning: 'SPI_Init' defined but not used [-Wunused-function]
-   45 | void SPI_Init(SPI_Handle_t *pSPI_Handle)
-      |      ^~~~~~~~
 arm-none-eabi-gcc -o "gpio_entri.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/sid/STM32CubeIDE/workspace_2.1.1/gpio_entri/STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="gpio_entri.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 Finished building target: gpio_entri.elf
  
 arm-none-eabi-size  gpio_entri.elf 
 arm-none-eabi-objdump -h -S gpio_entri.elf  > "gpio_entri.list"
    text	   data	    bss	    dec	    hex	filename
-   2088	      0	   1568	   3656	    e48	gpio_entri.elf
+   2880	      0	   1568	   4448	   1160	gpio_entri.elf
 Finished building: default.size.stdout
  
 Finished building: gpio_entri.list
  
 
-11:02:07 Build Finished. 0 errors, 4 warnings. (took 65ms)
+15:49:26 Build Finished. 0 errors, 0 warnings. (took 116ms)
 
