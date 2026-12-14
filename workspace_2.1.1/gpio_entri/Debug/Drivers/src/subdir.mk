@@ -5,13 +5,16 @@
 
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
-../Drivers/src/stm32f401_gpio_driver.c 
+../Drivers/src/stm32f401_gpio_driver.c \
+../Drivers/src/stm32f401spi.c 
 
 OBJS += \
-./Drivers/src/stm32f401_gpio_driver.o 
+./Drivers/src/stm32f401_gpio_driver.o \
+./Drivers/src/stm32f401spi.o 
 
 C_DEPS += \
-./Drivers/src/stm32f401_gpio_driver.d 
+./Drivers/src/stm32f401_gpio_driver.d \
+./Drivers/src/stm32f401spi.d 
 
 
 # Each subdirectory must supply rules for building sources it contributes
@@ -21,7 +24,7 @@ Drivers/src/%.o Drivers/src/%.su Drivers/src/%.cyclo: ../Drivers/src/%.c Drivers
 clean: clean-Drivers-2f-src
 
 clean-Drivers-2f-src:
-	-$(RM) ./Drivers/src/stm32f401_gpio_driver.cyclo ./Drivers/src/stm32f401_gpio_driver.d ./Drivers/src/stm32f401_gpio_driver.o ./Drivers/src/stm32f401_gpio_driver.su
+	-$(RM) ./Drivers/src/stm32f401_gpio_driver.cyclo ./Drivers/src/stm32f401_gpio_driver.d ./Drivers/src/stm32f401_gpio_driver.o ./Drivers/src/stm32f401_gpio_driver.su ./Drivers/src/stm32f401spi.cyclo ./Drivers/src/stm32f401spi.d ./Drivers/src/stm32f401spi.o ./Drivers/src/stm32f401spi.su
 
 .PHONY: clean-Drivers-2f-src
 

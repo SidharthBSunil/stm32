@@ -1,0 +1,68 @@
+#include "stm32f401spi.h"
+
+void SPI_PeriClockControl(SPI_REGDEF_t *pSPIx, uint8_t EnOrDi)
+{
+	if(EnOrDi==1)
+		{
+			if(pSPIx==SPI_1)
+			{
+				SPI1_PCLK_EN();
+			}
+			else if(pSPIx==SPI_2)
+			{
+				SPI2_PCLK_EN();
+			}
+			else if(pSPIx==SPI_3)
+			{
+				SPI3_PCLK_EN();
+			}
+			else if(pSPIx==SPI_4)
+			{
+				SPI4_PCLK_EN();
+			}
+
+		}
+		else
+		{
+			if(pSPIx==SPI_1)
+			{
+				SPI1_PCLK_DI();
+			}
+			else if(pSPIx==SPI_2)
+			{
+				SPI1_PCLK_DI();
+			}
+			else if(pSPIx==SPI_3)
+			{
+				SPI1_PCLK_DI();
+			}
+			else if(pSPIx==SPI_4)
+			{
+				SPI1_PCLK_DI();
+			}
+
+		}
+	void SPI_Init(SPI_Handle_t *pSPI_Handle)
+	{
+			SPI_PeriClockControl(pSPI_Handle->pSPIx, ENABLE);
+
+		    uint32_t tempReg = 0; //for configuration
+
+		    //1. DEVICE MODE: Master or Slave
+		    tempReg |= (pSPI_Handle->SPI_Config.SPI_DeviceMode << SPI_CR1_MSTR);
+
+		    //2. BUS CONFIGURATION: Full-Duplex, Half-Duplex
+		    if (pSPI_Handle->SPI_Config.SPI_BusConfig == SPI_BUS_CONFIG_FD)
+		    {
+		        tempReg &= ~(1<<SPI_bi)
+		    }
+		    else if (pSPI_Handle->SPI_Config.SPI_BusConfig == SPI_BUS_CONFIG_HD)
+		    {
+
+		    }
+		    else if(pSPI_Handle->SPI_Config.SPI_BusConfig == SPI_BUS_CONFIG_SIMPLEX_RXONLY)
+		    {
+
+		    }
+	}
+}

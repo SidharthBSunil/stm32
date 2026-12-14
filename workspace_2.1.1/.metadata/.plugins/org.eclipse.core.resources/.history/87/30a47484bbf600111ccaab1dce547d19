@@ -1,0 +1,44 @@
+#include "stm32f401spi.h"
+
+void SPI_PeriClockControl(SPI_REGDEF_t *pSPIx, uint8_t EnOrDi)
+{
+	if(EnOrDi==1)
+		{
+			if(pSPIx==GPIOA)
+			{
+				SPI1_PCLK_EN();
+			}
+			else if(pSPIx==GPIOB)
+			{
+				SPI2_PCLK_EN();
+			}
+			else if(pSPIx==GPIOC)
+			{
+				SPI3_PCLK_EN();
+			}
+			else if(pSPIx==GPIOD)
+			{
+				SPI4_PCLK_EN();
+			}
+
+		}
+		else
+		{
+			if(pSPIx==GPIOA)
+			{
+				SPI1_PCLK_DI();
+			}
+			else if(pSPIx==GPIOB)
+			{
+				SPI1_PCLK_DI();
+			}
+			else if(pSPIx==GPIOC)
+			{
+				SPI1_PCLK_DI();
+			}
+			else if(pSPIx==GPIOD)
+			{
+				SPI1_PCLK_DI();
+			}
+
+}

@@ -1,0 +1,44 @@
+#include "stm32f401spi.h"
+
+void SPI_Init(SPI_Handle_t *pSPI_Handle)
+{
+	if(EnOrDi==1)
+		{
+			if(pGPIOx==GPIOA)
+			{
+				GPIOA_PCLK_EN();
+			}
+			else if(pGPIOx==GPIOB)
+			{
+				GPIOB_PCLK_EN();
+			}
+			else if(pGPIOx==GPIOC)
+			{
+				GPIOC_PCLK_EN();
+			}
+			else if(pGPIOx==GPIOD)
+			{
+				GPIOD_PCLK_EN();
+			}
+
+		}
+		else
+		{
+			if(pGPIOx==GPIOA)
+			{
+				GPIOA_PCLK_DI();
+			}
+			else if(pGPIOx==GPIOB)
+			{
+				GPIOB_PCLK_DI();
+			}
+			else if(pGPIOx==GPIOC)
+			{
+				GPIOC_PCLK_DI();
+			}
+			else if(pGPIOx==GPIOD)
+			{
+				GPIOD_PCLK_DI();
+			}
+
+}

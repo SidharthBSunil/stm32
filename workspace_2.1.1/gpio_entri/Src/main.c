@@ -19,6 +19,7 @@
 #include <stdint.h>
 #include "stm32f401xx.h"
 #include "stm32f401_gpio_driver.h"
+#include "stm32f401spi.h"
 void delay()
 {
 	for(volatile uint32_t i=0;i<1000000U;++i)
@@ -42,5 +43,7 @@ int main()
 		GPIO_ToggleOutputPin(GPIOA, GPIO_PIN_NO_5);
 		delay();
 	}
+	SPI_Handle_t spi13;
+	SPI_Init(&spi13);
 
 }

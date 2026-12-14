@@ -173,10 +173,10 @@ typedef struct{
 	volatile uint32_t I2SPR;
 }SPI_REGDEF_t;
 
-#define SPI1  ((SPI_REGDEF_t*)(SPI1))
-#define SPI2  ((SPI_REGDEF_t*)(SPI_I2S_2))
-#define SPI3  ((SPI_REGDEF_t*)(SPI_I2S_3))
-#define SPI4  ((SPI_REGDEF_t*)(SPI4))
+#define SPI_1  ((SPI_REGDEF_t*)(SPI1))
+#define SPI_2  ((SPI_REGDEF_t*)(SPI_I2S_2))
+#define SPI_3  ((SPI_REGDEF_t*)(SPI_I2S_3))
+#define SPI_4  ((SPI_REGDEF_t*)(SPI4))
 /*
  * AHB2 PERIPHERALS
  */
@@ -322,4 +322,42 @@ typedef struct
 #define GPIOF_RESET()           do { (RCC->AHB1_RSTR |= (1U << 5)); (RCC->AHB1_RSTR &= ~(1U << 5)); } while (0)
 #define GPIOG_RESET()           do { (RCC->AHB1_RSTR |= (1U << 6)); (RCC->AHB1_RSTR &= ~(1U << 6)); } while (0)
 #define GPIOH_RESET()           do { (RCC->AHB1_RSTR |= (1U << 7)); (RCC->AHB1_RSTR &= ~(1U << 7)); } while (0)
+
+//create macros and define bit positions of SPI CR1 and SR Register
+/*SPI CR1 Bit Positions*/
+#define SPI_CR1_CPHA            0
+#define SPI_CR1_CPOL            1
+#define SPI_CR1_MSTR            2
+#define SPI_CR1_BR              3
+#define SPI_CR1_SPE             6
+#define SPI_CR1_LSBFIRST        7
+#define SPI_CR1_SSI             8
+#define SPI_CR1_SSM             9
+#define SPI_CR1_RXONLY          10
+#define SPI_CR1_DFF             11
+#define SPI_CR1_CRCNEXT         12
+#define SPI_CR1_CRCEN           13
+#define SPI_CR1_BIDIOE          14
+#define SPI_CR1_BIDIMODE        15
+
+/*SPI SR Bit Positions*/
+#define SPI_SR_RXNE             0
+#define SPI_SR_TXE              1
+#define SPI_SR_CHSIDE           2
+#define SPI_SR_UDR              3
+#define SPI_SR_CRCERR           4
+#define SPI_SR_OVR              5
+#define SPI_SR_BSY              6
+#define SPI_SR_FRE              7
+
+
+/*
+ * SPI RESET
+ */
+
+#define SPI1_RESET()           do { (RCC->AHB2_RSTR |= (1U << 12)); (RCC->AHB2_RSTR &= ~(1U << 12)); } while (0)
+#define SPI2_RESET()           do { (RCC->AHB1_RSTR |= (1U << 14)); (RCC->AHB1_RSTR &= ~(1U << 14)); } while (0)
+#define SPI3_RESET()           do { (RCC->AHB1_RSTR |= (1U << 15)); (RCC->AHB1_RSTR &= ~(1U << 15)); } while (0)
+#define SPI4_RESET()           do { (RCC->AHB2_RSTR |= (1U << 13)); (RCC->AHB2_RSTR &= ~(1U << 13)); } while (0)
+
 #endif

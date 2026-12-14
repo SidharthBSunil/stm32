@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <section name="Workbench">
 	<item key="hasShownOverlayPopupBefore" value="true"/>
-	<item key="replaceBarOpen" value="false"/>
+	<item key="replaceBarOpen" value="true"/>
 	<list key="searchhistory">
+		<item value="pGPIOx"/>
+		<item value="SPI1"/>
 		<item value="spi"/>
 		<item value="spi3"/>
 		<item value="spi2"/>
@@ -10,5 +12,8 @@
 		<item value="GPIOA"/>
 		<item value="EXTI"/>
 		<item value="APB2"/>
+	</list>
+	<list key="replacehistory">
+		<item value="pSPIx"/>
 	</list>
 </section>

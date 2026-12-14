@@ -1,0 +1,25 @@
+/*
+ * stm32f401spi.c
+ *
+ *  Created on: Dec 12, 2026
+ *      Author: sid
+ */
+
+#include "stm32f401xx.h"
+
+typedef struct
+{
+	uint8_t SPI_Device_Mode; /*MASTER MODE OR SLAVE*/
+	uint8_t SPI_Bus_config; /*FULL  OR HALF */
+	uint8_t SPI_SclkSpeed; /*BAUD RATE PRESCALAR*/
+	uint8_t SPI_DFF; /*SPI DATA DRAME*/
+	uint8_t SPI_CPOL;/*CLK POLARITY*/
+	uint8_t SPI_CPHA;/*CLK PHASE*/
+	uint8_t SPI_SSM;/*SW SLAVE MANGAMENT*/
+}SPI_Config_t;
+
+typedef struct
+{
+	SPI_REGDEF_t *pSPIx; /*for SPI1,SPI2,SPI3 AND SPI4*/
+	SPI_Config_t SPI_COnfig;/*SPI CONFIG SETTING*/
+};
